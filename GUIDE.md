@@ -1,6 +1,6 @@
 # CQCS Dictate: full guide
 
-Version 0.1.1, Windows. How to install it, how it works, how to use it, and how to change the hotkey and the other settings.
+Version 0.1.2, Windows. How to install it, how it works, how to use it, and how to change the hotkey and the other settings.
 
 ## What it is and how it works
 
@@ -13,7 +13,7 @@ CQCS Dictate lets you talk instead of type. Hold a key, speak, let go, and your 
 
 ### What happens when you hold the key
 
-1. **You hold the hotkey** (Ctrl+Alt+Space unless you change it). Windows tells the app. A small red "Listening" label appears at the bottom of the screen and the tray icon turns red.
+1. **You hold the hotkey** (Ctrl+Alt+D unless you change it). Windows tells the app. A small red "Listening" label appears at the bottom of the screen and the tray icon turns red.
 2. **The microphone opens.** The app records what you say, in memory only. Nothing is written to disk.
 3. **You let go.** The microphone closes straight away. The label turns blue and reads "Transcribing".
 4. **The speech model turns the sound into text.** It runs on your PC's processor. It adds punctuation and capital letters, and leaves out ums, ahs and repeated words.
@@ -44,7 +44,7 @@ The networking parts of the app's runtime are removed before it ships, so it has
 - **Chat and Teams messages.** Quicker than typing a paragraph.
 - **Forms and web pages.** It works in any box you can paste into.
 
-> **Version 0.1.1 is the current release.** The app has been installed and tested end to end on a Windows 11 test machine, using a recorded clip in place of a live microphone. The last section lists what has and has not been tested yet.
+> **Version 0.1.2 is the current release.** The app has been installed and tested end to end on a Windows 11 test machine, using a recorded clip in place of a live microphone. The last section lists what has and has not been tested yet.
 
 ## Installing on one PC
 
@@ -61,7 +61,7 @@ One installer does everything. It installs for the person signed in, needs no ad
 
 ### Steps
 
-1. **Get the installer.** The file is `CQCS-Dictate-Setup-0.1.1.exe` (335 MB). Download it from `github.com/cqcomputing/cqcs-dictate-releases`, or CQ Computing Solutions will put it on the PC.
+1. **Get the installer.** The file is `CQCS-Dictate-Setup-0.1.2.exe` (335 MB). Download it from `github.com/cqcomputing/cqcs-dictate-releases`, or CQ Computing Solutions will put it on the PC.
 2. **Double-click it.** Windows may show a blue "Windows protected your PC" box, because the installer is not yet code-signed. Click **More info**, then **Run anyway**.
 3. **Click Next, then Install.** Leave "Start CQCS Dictate when I sign in to Windows" ticked so it is always ready.
 4. **Click Finish.** The app starts. A dark microphone icon appears near the clock. You may need to click the small **^** arrow to see it.
@@ -70,7 +70,7 @@ One installer does everything. It installs for the person signed in, needs no ad
 ### Check it is working
 
 1. Open Notepad and click in the empty page.
-2. Hold **Ctrl+Alt+Space**. A red "Listening" label appears near the bottom of the screen.
+2. Hold **Ctrl+Alt+D**. A red "Listening" label appears near the bottom of the screen.
 3. Say a sentence, then let go. The label turns blue, then your sentence appears in Notepad.
 > **If you see "No sound came from the microphone".** The microphone is muted or Windows is blocking it. Check the mute button, then Windows Settings, Privacy & security, Microphone, and turn on "Let desktop apps access your microphone".
 
@@ -90,7 +90,7 @@ The same installer runs silently, with no screens and no prompts. It installs, s
 ### The silent command
 
 ```text
-CQCS-Dictate-Setup-0.1.1.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+CQCS-Dictate-Setup-0.1.2.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ```
 
 | Add this switch | To do this |
@@ -103,9 +103,9 @@ CQCS-Dictate-Setup-0.1.1.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 Create a PowerShell script, set **Run as: Logged-in user**, and paste this. It downloads the installer from our public GitHub page, with no sign-in. The same script works by hand in a PowerShell window.
 
 ```text
-$File   = 'CQCS-Dictate-Setup-0.1.1.exe'
-$Url    = "https://github.com/cqcomputing/cqcs-dictate-releases/releases/download/v0.1.1/$File"
-$Sha256 = '44ad75fde7d1b0d4c6aea37c2196f7e8659538e2fc3fbd04b0baf22c810603f8'
+$File   = 'CQCS-Dictate-Setup-0.1.2.exe'
+$Url    = "https://github.com/cqcomputing/cqcs-dictate-releases/releases/download/v0.1.2/$File"
+$Sha256 = '686d9341b935a21fb2e1a960e719117d8ce423daa14d20ca72c0ad3b363e329c'
 $Setup  = Join-Path $env:TEMP $File
 $ProgressPreference = 'SilentlyContinue'   # the progress bar slows the download a lot
 Invoke-WebRequest -Uri $Url -OutFile $Setup -UseBasicParsing
@@ -126,7 +126,7 @@ Write-Output 'CQCS Dictate installed'
 2. Apps, Windows, Add, Windows app (Win32). Upload the `.intunewin` file.
 3. Install command: the silent command above. Uninstall command: the one under "Removing".
 4. Install behaviour: **User**. Requirements: 64-bit, Windows 10 1809 or later.
-5. Detection: registry key `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{B5E0C2B4-6C0F-4D7C-9D2B-0C1D7E5A9F31}_is1`, value `DisplayVersion`, 0.1.1 or later. Assign to a user group.
+5. Detection: registry key `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{B5E0C2B4-6C0F-4D7C-9D2B-0C1D7E5A9F31}_is1`, value `DisplayVersion`, 0.1.2 or later. Assign to a user group.
 
 - **USB or no internet.** Copy the installer across and run it. The model is inside and nothing is downloaded.
 - **Same settings for everyone.** The script can write the settings file before the app first runs. See "The settings file and languages".
@@ -141,7 +141,7 @@ There is no window to open and nothing to switch on. If the microphone icon is n
  Click where you want the words to go, the same as if you were about to type.
 
 - **Step 2.** Hold and talk
- Hold Ctrl+Alt+Space and speak normally. A red "Listening" label shows while it hears you.
+ Hold Ctrl+Alt+D and speak normally. A red "Listening" label shows while it hears you.
 
 - **Step 3.** Let go
  The label turns blue for a moment, then your words appear at the cursor.
@@ -185,7 +185,7 @@ The hotkey is one line in a settings file. Change the line, save the file, and t
 ### How to change it
 
 1. **Open the settings.** Click the microphone icon near the clock, then click **Settings**. The file opens in Notepad.
-2. **Find the hotkey line.** It is near the top and looks like this: `hotkey = "ctrl+alt+space"`
+2. **Find the hotkey line.** It is near the top and looks like this: `hotkey = "ctrl+alt+d"`
 3. **Type the keys you want between the quote marks**, joined with plus signs. For example: `hotkey = "ctrl+shift+d"`
 4. **Save** (Ctrl+S). Within a few seconds the new hotkey is live. Hover over the tray icon to see the current one.
 
@@ -209,8 +209,8 @@ The hotkey is one line in a settings file. Change the line, save the file, and t
 
 | Setting | Why |
 | --- | --- |
-| `"ctrl+alt+space"` | The default. One hand |
-| `"ctrl+shift+d"` | D for dictate |
+| `"ctrl+alt+d"` | The default. D for dictate |
+| `"ctrl+shift+d"` | Shift in place of Alt |
 | `"f9"` | One key, rarely used |
 | `"pause"` | A key nothing else wants |
 
@@ -218,12 +218,12 @@ The hotkey is one line in a settings file. Change the line, save the file, and t
 
 | Setting | Why |
 | --- | --- |
-| `"ctrl+space"` | Excel: select a column |
+| `"ctrl+alt+space"` | Claude Desktop uses it |
 | `"win+h"` | Windows voice typing |
 | `"ctrl+c"` | Copy stops working |
 | `"ctrl+alt+e"` | A symbol on some keyboards |
 
-> **If the hotkey is taken.** A message says "The hotkey ... is already used by another app". Another program got there first, so pick a different one. Claude Desktop uses Ctrl+Alt+Space: if you run both, change this one. If you make a typo, the app goes back to Ctrl+Alt+Space and a message beginning "hotkey:" tells you why.
+> **If the hotkey is taken.** A message says "The hotkey ... is already used by another app". Another program got there first, so pick a different one. If you make a typo, the app goes back to Ctrl+Alt+D and a message beginning "hotkey:" tells you why.
 
 ## All the settings
 
@@ -236,7 +236,7 @@ Everything is in one small text file. Open it from the tray menu (Settings), or 
 
 | Setting | What it does | Choices | Default |
 | --- | --- | --- | --- |
-| `hotkey` | The keys that start dictation. See "Changing the hotkey". | Helper keys plus one key | `"ctrl+alt+space"` |
+| `hotkey` | The keys that start dictation. See "Changing the hotkey". | Helper keys plus one key | `"ctrl+alt+d"` |
 | `mode` | Hold while you talk, or press once to start and again to stop. | `"hold"` `"toggle"` | `"hold"` |
 | `language` | The language you speak. "auto" works it out each time. | See the languages table | `"en"` |
 | `transcript_style` | "clean" drops ums, ahs and repeated words. "verbatim" keeps everything. | `"clean"` `"verbatim"` | `"clean"` |
@@ -258,9 +258,9 @@ This is the whole settings file as the app writes it the first time it runs. The
 # Save this file and the app picks up the change within a few seconds.
 # Delete a line (or the whole file) to go back to the default.
 
-# The key combination that starts dictation. Examples: "ctrl+alt+space", "ctrl+shift+d", "f9".
+# The key combination that starts dictation. Examples: "ctrl+alt+d", "ctrl+shift+d", "f9".
 # Modifiers: ctrl, alt, shift, win. It needs one normal key as well.
-hotkey = "ctrl+alt+space"
+hotkey = "ctrl+alt+d"
 
 # "hold"   = hold the hotkey while you talk, let go to finish.
 # "toggle" = press once to start, press again to finish.
@@ -322,7 +322,7 @@ Most problems are a muted microphone, a clashing hotkey, or the app not running.
 | --- | --- | --- |
 | Nothing happens when you hold the keys | The app is not running | No microphone icon near the clock (check under the ^ arrow)? Start CQCS Dictate from the Start menu. |
 | "The hotkey ... is already used by another app" | Another program owns that combination | Change the hotkey. |
-| A message starting "hotkey:", and Ctrl+Alt+Space still works | A typo or an unknown key name in the hotkey line | The app has gone back to the default. Fix the line and save again. |
+| A message starting "hotkey:", and Ctrl+Alt+D still works | A typo or an unknown key name in the hotkey line | The app has gone back to the default. Fix the line and save again. |
 | A setting does not change after saving | Missing quote marks, or the file was not saved | Check the line against the settings file section and save. Changes apply when the app is idle, not in the middle of a dictation. |
 | "No sound came from the microphone. Is it muted?" | The microphone is muted, or Windows is blocking it | Check the mute button on the headset or keyboard. In Windows: Settings, Privacy & security, Microphone, turn on "Let desktop apps access your microphone". |
 | "Microphone problem: ..." | Windows could not open a microphone | Plug the microphone in, or check one is set as the default input in Windows sound settings. |

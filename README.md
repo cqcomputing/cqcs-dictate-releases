@@ -1,6 +1,6 @@
 # CQCS Dictate
 
-Talk instead of typing, on Windows. Hold **Ctrl+Alt+Space**, speak, let go, and your words are
+Talk instead of typing, on Windows. Hold **Ctrl+Alt+D**, speak, let go, and your words are
 typed wherever the cursor is. It runs fully on your own PC using the Cohere Transcribe 2 Nano
 speech model: no account, no cloud service and no internet connection once it is installed.
 
@@ -18,7 +18,7 @@ irm https://raw.githubusercontent.com/cqcomputing/cqcs-dictate-releases/main/Ins
 It downloads the installer (335 MB), checks it against the published checksum and installs it
 for the person signed in. No admin rights are needed.
 
-Or download `CQCS-Dictate-Setup-0.1.1.exe` from
+Or download `CQCS-Dictate-Setup-0.1.2.exe` from
 [Releases](https://github.com/cqcomputing/cqcs-dictate-releases/releases/latest) and run it. The
 installer is not code-signed yet, so Windows SmartScreen asks once ("More info", then
 "Run anyway").
@@ -26,13 +26,13 @@ installer is not code-signed yet, so Windows SmartScreen asks once ("More info",
 Silent install, for Intune, Syncro or a script, run as the signed-in user:
 
 ```bat
-CQCS-Dictate-Setup-0.1.1.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+CQCS-Dictate-Setup-0.1.2.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ```
 
 ## Using it
 
 There is no window to open. A small microphone icon sits near the clock. Click where you want
-the words to go, hold Ctrl+Alt+Space, talk, and let go. To change the hotkey or any other
+the words to go, hold Ctrl+Alt+D, talk, and let go. To change the hotkey or any other
 setting, click the icon and choose Settings.
 
 The full guide is in [GUIDE.md](GUIDE.md): installing, how it works, changing the hotkey, every
