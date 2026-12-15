@@ -2,8 +2,6 @@
 
 Version 0.1.1, Windows. How to install it, how it works, how to use it, and how to change the hotkey and the other settings.
 
-A branded PDF of this guide is kept with the CQ Computing Solutions documents. The one-page version is [USER-GUIDE.md](USER-GUIDE.md); rollout detail is in [DEPLOY-MSP.md](DEPLOY-MSP.md).
-
 ## What it is and how it works
 
 CQCS Dictate lets you talk instead of type. Hold a key, speak, let go, and your words appear wherever the cursor is: an email, a Word document, a chat box or a web form. All of the work happens on your own PC.
