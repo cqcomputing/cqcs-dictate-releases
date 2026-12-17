@@ -45,7 +45,8 @@ disk space and any microphone Windows can see.
 
 ## Updates
 
-The app never goes online, so it does not update itself. Check
+From 0.3.0 (now a test version) the app updates itself, and can be told not to: `update.json` here is the
+signed file it reads. 0.1.2 and 0.2 never go online. To update those, check
 [Releases](https://github.com/cqcomputing/cqcs-dictate-releases/releases) and run the newer
 installer over the top of the old one.
 
