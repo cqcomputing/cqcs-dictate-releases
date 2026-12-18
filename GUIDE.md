@@ -1,427 +1,274 @@
-# CQCS Dictate: full guide
+# CQCS Dictate: user guide
 
-Version 0.1.2, Windows. How to install it, how it works, how to use it, and how to change the hotkey and the other settings.
+Version 0.5.0, Windows. Installing it is covered in [README.md](README.md). This guide is also inside the app's folder as `USER-GUIDE.md`.
 
-## What it is and how it works
+Talk instead of typing. Your words appear wherever the cursor is: an email, a Word document,
+a chat box, a web form.
 
-CQCS Dictate lets you talk instead of type. Hold a key, speak, let go, and your words appear wherever the cursor is: an email, a Word document, a chat box or a web form. All of the work happens on your own PC.
+Your speech is turned into text on your own computer. The sound never leaves it. Two things can go
+online, and both can be switched off: the app looks for a newer version of itself (see Updates below), and
+**smart formatting**, which is off to begin with, sends the words you dictated (never the sound) to a server
+to be laid out better (see Smart formatting below). A copy of what you dictate is kept on your PC for
+30 days so you can get it back (see History below), and you can clear it or switch it off.
 
-- **About 1 second.** For 10 seconds of speech, 4-core CPU
-- **Offline.** No internet needed, ever
-- **14 languages.** English by default
-- **No admin.** Installs per user
+## How to use it
 
-### What happens when you hold the key
+1. Click where you want the text to go.
+2. **Hold the right Alt key** on its own (the Alt to the right of the space bar). A small black label
+   shows near the bottom of the screen. When it says "Listening", talk: its orange bars move with your voice.
+3. **Let go** when you have finished. The label says "Writing it down", your words appear, and it says "Done".
 
-1. **You hold the hotkey** (Ctrl+Alt+D unless you change it). Windows tells the app. A small red "Listening" label appears at the bottom of the screen and the tray icon turns red.
-2. **The microphone opens.** The app records what you say, in memory only. Nothing is written to disk.
-3. **You let go.** The microphone closes straight away. The label turns blue and reads "Transcribing".
-4. **The speech model turns the sound into text.** It runs on your PC's processor. It adds punctuation and capital letters, and leaves out ums, ahs and repeated words.
-5. **The text is pasted where your cursor is.** The app puts the text on the clipboard, sends Ctrl+V, then puts back whatever you had copied before. A space is added after each piece so you can keep going.
+That is all. A second or so after you let go, the text is there.
 
-### Why it is built this way
+Updating from an older version? Your settings are kept. Your old talk key is kept too. If you used
+"Press to start, press to stop", that key is now your **Tap to talk** key and works as before.
+To switch to Right Alt, open Settings, press **Change** on the **Hold to talk** line, press the right Alt key
+and let go.
 
-**It runs on your PC**
+The first time the app runs, the settings window opens by itself so you can see your talk key and
+microphone. It never opens by itself again.
 
-The speech model is a 335 MB file inside the installer. There is no account, no subscription and no cloud service. It works on a plane, on a site with no reception, or with the network cable out.
+## Tips
 
-**Nothing is kept**
+- Speak normally. It adds punctuation and capital letters for you.
+- Ums, ahs, repeated words, an opening "yeah, so" and a sentence you trailed off on are left out.
+- **Lists and paragraphs.** Count things off ("first, second, third", "number one") and you get a numbered
+  list. Say "dot point" before each item for a list with dashes. A pause of a second or more between two
+  thoughts starts a new paragraph. Say "scratch that" or "no wait" to take back what you just said.
+  See Formatting below.
+- Short bursts work best: a sentence or a paragraph at a time. The limit is 5 minutes.
+- It puts a space after each piece, so you can keep going sentence after sentence.
+- Anything you had copied is still there afterwards. Dictating does not lose your clipboard.
+- **Changed your mind?** Press **Esc** while you are recording. The recording is thrown away and
+  nothing is typed.
+- **Need the last one again?** Press **Ctrl+Alt+Shift+D** and the last dictation is typed again.
+  This works even if history is switched off.
 
-There are no recordings and no history of what you said. The app keeps one small log with timings and error messages. Your words are never written to it.
+## The icon near the clock
 
-**It does not watch your keyboard**
+A small microphone icon sits near the clock (you may need to click the **^** arrow to see it).
 
-The app asks Windows to tell it about one key combination. It is never given your ordinary typing. The microphone is only open while you hold the hotkey.
+- Dark grey: ready.
+- Orange: listening.
+- Blue: turning speech into text.
 
-**It cannot go online**
+Click it for a menu:
 
-The networking parts of the app's runtime are removed before it ships, so it has no way to open a network connection. No firewall rule is needed.
+- **Settings** opens the settings window. If it is already open, it comes to the front.
+- **History** opens the settings window on the History page.
+- **Copy last transcript** puts your last dictation on the clipboard, ready to paste anywhere.
+- **Open settings file** opens the settings text file in Notepad, for the settings that are not in
+  the window. Change a value, save, and it takes effect in a few seconds.
+- **Open log** opens the log file, which holds timings and errors only.
+- **Start with Windows** turns automatic start on or off.
+- **Quit** closes it. Start it again from the Start menu: CQCS Dictate.
 
-### What people use it for
+## The settings window
 
-- **Emails and replies.** Say it the way you would say it to the person, then tidy up.
-- **Job notes and reports.** Get the detail down while it is fresh.
-- **Chat and Teams messages.** Quicker than typing a paragraph.
-- **Forms and web pages.** It works in any box you can paste into.
+Open it from the icon: **Settings**. Pages are in the menu on the left. Changes save as you make them, so
+there is no Save button. It is light or dark to match Windows.
 
-> **Version 0.1.2 is the current release.** The app has been installed and tested end to end on a Windows 11 test machine, using a recorded clip in place of a live microphone. The last section lists what has and has not been tested yet.
+### General
 
-## Installing on one PC
+- **Hold to talk**: the key you hold while you talk, lit up on a piece of keyboard. Press **Change**, then
+  press the new keys. If the keys are not allowed, or another program already owns them, it tells you why
+  and keeps the old key. **Clear** turns it off.
+- **Tap to talk**: a second key. Tap it once to start and once to stop. It starts off empty. You can use
+  both keys, or only one: the window will not let you clear both. The two talk keys and the paste-last key
+  must all be different.
+- **Keep the talk keys to Dictate**: when on, Right Alt and Right Ctrl on their own belong to Dictate while it
+  runs, so Windows and other programs never see them (no menu bar flicker, no shortcut hints). It is off to
+  begin with. See "Keeping the talk keys to Dictate" below.
+- **Language**: the language you speak.
+- **Sound when recording starts and stops**.
+- **Insert text by**: pasting (fast, puts your clipboard back) or typing the keys (slower, leaves the
+  clipboard alone).
+- **Paste the last dictation again**: the keys that type your last dictation again. **Off** turns it off.
+- **Start with Windows**.
+- **Install updates automatically** (on to begin with): see Updates below.
 
-One installer does everything. It installs for the person signed in, needs no administrator password and no internet connection, and takes under a minute.
+### Formatting
 
-### What you need
+- **Format my dictation** (on to begin with): tidies what you say, on your own PC, with simple rules and no
+  internet. The rules do four things. They leave out ums, ahs, "you know" and an opening "yeah", "so",
+  "okay so" or "right". They drop a last sentence you trailed off on ("...and let's"). They lay the words out:
+  a numbered list when you count things off, a new paragraph where you paused or moved to a new topic
+  ("Also", "Another thing"). And they take back a change of mind when you make it clear:
+  "scratch that" or "no wait" removes what you just said, and "Thursday, sorry, Friday" keeps Friday. They
+  never add a word (the list numbers apart) and never change a number, a name or one of your own words.
+  A short dictation of one or two sentences is never split into paragraphs. With `transcript_style =
+  "verbatim"` in the settings file, nothing is left out and only the layout is applied.
+- **Smart formatting**: see the next section.
 
-|  |  |
-| --- | --- |
-| Windows | Windows 11, 64-bit. See the table at the bottom of this page for other PCs. |
-| Space and memory | About 410 MB of disk space. About 330 MB of memory while it runs. |
-| Microphone | Any microphone Windows can see: built in, headset or USB. |
-| Not needed | Administrator rights, internet access, a graphics card, an account or a licence key. |
+Then pick how your dictation is written. Each card shows the same sentence in that style.
 
-### Steps
+- **As spoken**: your words, exactly as heard. This is the starting choice.
+- **Tidy**: removes ums and repeats, fixes capitals and full stops.
+- **Professional**: Tidy, with contractions written out and a more formal tone.
+- **Casual**: Tidy, with a relaxed, friendly tone.
+- **Concise**: Tidy, with filler phrases cut so it is shorter.
+- **Dot points**: one dot point for each sentence.
 
-1. **Get the installer.** The file is `CQCS-Dictate-Setup-0.1.2.exe` (335 MB). Download it from `github.com/cqcomputing/cqcs-dictate-releases`, or CQ Computing Solutions will put it on the PC.
-2. **Double-click it.** Windows may show a blue "Windows protected your PC" box, because the installer is not yet code-signed. Click **More info**, then **Run anyway**.
-3. **Click Next, then Install.** Leave "Start CQCS Dictate when I sign in to Windows" ticked so it is always ready.
-4. **Click Finish.** The app starts. A dark microphone icon appears near the clock. You may need to click the small **^** arrow to see it.
-5. **Wait about 15 seconds the first time** while the speech model loads. A message near the clock says "CQCS Dictate is ready".
+The styles are basic tidy-ups done by simple rules. They never drop a sentence, a name or a number, and
+they are not a clever rewrite. **Try your own** shows a sentence of yours in the style you picked. An
+optional offline Styles pack was measured and is not in this release. Order: your own words first, then
+the clean-up, then the style, then the layout.
 
-### Check it is working
+### Smart formatting
 
-1. Open Notepad and click in the empty page.
-2. Hold **Ctrl+Alt+D**. A red "Listening" label appears near the bottom of the screen.
-3. Say a sentence, then let go. The label turns blue, then your sentence appears in Notepad.
-> **If you see "No sound came from the microphone".** The microphone is muted or Windows is blocking it. Check the mute button, then Windows Settings, Privacy & security, Microphone, and turn on "Let desktop apps access your microphone".
+Smart formatting hands the words to an AI model online, which does the clean-up, the style and the layout
+in one go and usually lays long dictations out better than the rules. It is **off to begin with**, and it
+works only when your IT provider has given you an **Address** and a **Key** to type on this page.
 
-### Which PCs it suits
+**What leaves your PC, when it is on:** the words you dictated (after your own word changes), the name of the
+style, your list of own words, and, if `format_model` is set, that one word. All of it goes over https to the
+address you typed, and the server passes the words to its AI provider to be formatted. Never the sound.
+Never your history. Nothing else. The server keeps none of it. With `transcript_style = "verbatim"` nothing is sent at all.
 
-| PC | Status |
-| --- | --- |
-| Windows 11, Intel or AMD, 64-bit | **Tested.** This is the proven case. |
-| Windows 10, 64-bit | Should work. Not tested. |
-| Snapdragon (ARM) PCs | The same installer should run, more slowly. Not tested. |
-| With or without a graphics card | Either is fine. Only running on the processor has been tested. |
+- **Address** and **Key**: the key is shown as dots. **Test** sends one invented sentence (not yours) and
+  says how long the answer took.
+- If the PC is offline, the server is slow or the answer does not look right (too short, too long, a number
+  you did not say), the simple rules are used instead and the words are typed anyway. You are told once each
+  time the app starts, in a sentence that never holds your words. The label says "Formatting" while it waits.
+- To keep it off: leave the switch off. With no address or no key it cannot send anything even when on.
+- The history shows both what was typed and the words as spoken.
 
-## Installing on many PCs
+### Words
 
-The same installer runs silently, with no screens and no prompts. It installs, sets the app to start with Windows and starts it. Always run it as the signed-in user, never as SYSTEM, or it lands in the wrong profile.
+Words you want spelled your way. Each row is "You say" and "It types", for example
+`sink row` becomes `Syncro`. Use **Add**, **Edit** and **Remove**. Case is ignored and only whole
+words and phrases are changed. Your words are applied before the style.
 
-### The silent command
+### History
 
-```text
-CQCS-Dictate-Setup-0.1.2.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
-```
+Every dictation is kept for 30 days, newest first, by day. Pick one to read it in full, with what was heard
+under it.
 
-| Add this switch | To do this |
-| --- | --- |
-| `/TASKS=""` | Do not start with Windows |
-| `/NOSTART=1` | Do not launch the app when the install finishes |
+- **Copy** copies the text that was typed.
+- **Copy as spoken** copies the words as the app heard them, before any word changes or style.
+- **Clear all** deletes the whole history (it asks once).
 
-### Syncro
+The history is a plain text file on your PC, `%APPDATA%\CQCS Dictate\history.jsonl`. It is not
+encrypted and is never sent anywhere. Your IT provider can switch it off (`history_days = 0`), and the
+page then says so.
 
-Create a PowerShell script, set **Run as: Logged-in user**, and paste this. It downloads the installer from our public GitHub page, with no sign-in. The same script works by hand in a PowerShell window.
+### Microphone
 
-```text
-$File   = 'CQCS-Dictate-Setup-0.1.2.exe'
-$Url    = "https://github.com/cqcomputing/cqcs-dictate-releases/releases/download/v0.1.2/$File"
-$Sha256 = '686d9341b935a21fb2e1a960e719117d8ce423daa14d20ca72c0ad3b363e329c'
-$Setup  = Join-Path $env:TEMP $File
-$ProgressPreference = 'SilentlyContinue'   # the progress bar slows the download a lot
-Invoke-WebRequest -Uri $Url -OutFile $Setup -UseBasicParsing
-if ((Get-FileHash $Setup -Algorithm SHA256).Hash -ne $Sha256) {
-    Write-Error 'Checksum mismatch'; exit 1
-}
-$Switches = '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART'
-$p = Start-Process $Setup -ArgumentList $Switches -PassThru
-$null = $p.Handle; $p.WaitForExit()   # not -Wait: that also waits for the app itself
-Remove-Item $Setup -Force
-if ($p.ExitCode -ne 0) { Write-Error "Installer exit code $($p.ExitCode)"; exit 1 }
-Write-Output 'CQCS Dictate installed'
-```
+Pick a microphone ("Windows default" is first). The orange bars move as you talk. **Test (3 seconds)**
+records three seconds and shows what was heard, or "No sound came from the microphone".
 
-### Intune (Win32 app)
+**Keep the microphone ready** lets the next dictation start at once instead of waiting for the microphone
+to wake up. Choose **Closed after each dictation**, **Ready for 30 minutes after use** (to begin with) or
+**Always ready** (while Dictate runs). Windows shows the microphone as in use while it is ready. What it
+hears in between is thrown away: it is never kept, written down or turned into text. With a Bluetooth
+headset, music can sound worse while the microphone is ready. Choose the first one if you would rather have
+the microphone open only while you dictate. The 30 can be changed with `mic_ready_minutes` in the settings file.
 
-1. Put the installer in an empty folder and wrap it with Microsoft's `IntuneWinAppUtil.exe`.
-2. Apps, Windows, Add, Windows app (Win32). Upload the `.intunewin` file.
-3. Install command: the silent command above. Uninstall command: the one under "Removing".
-4. Install behaviour: **User**. Requirements: 64-bit, Windows 10 1809 or later.
-5. Detection: registry key `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{B5E0C2B4-6C0F-4D7C-9D2B-0C1D7E5A9F31}_is1`, value `DisplayVersion`, 0.1.2 or later. Assign to a user group.
+### About
 
-- **USB or no internet.** Copy the installer across and run it. The model is inside and nothing is downloaded.
-- **Same settings for everyone.** The script can write the settings file before the app first runs. See "The settings file and languages".
+The version, a **Check for updates** button, where your settings, history and log live, and an
+**Open log** button.
 
-The silent install, upgrade and uninstall were tested on Windows 11. The Syncro and Intune steps use those tested commands but have not yet been run through either tool.
+## Updates
 
-## Using it
+The app looks for a new version shortly after it starts and then every hour. A new version is downloaded
+quietly and installed once you have not dictated for 10 minutes and the settings window is closed. The
+app closes for a few seconds and comes back, and a message says "Updated to CQCS Dictate" and the version.
+Your settings, words and history are kept.
 
-There is no window to open and nothing to switch on. If the microphone icon is near the clock, it is ready.
+To get a new version straight away, open Settings, About, and press **Check for updates**. To stop automatic
+updates, switch off **Install updates automatically** on the General page. The app then goes online only when you press
+that button. Nothing about you, your PC or your dictation is sent when it looks.
 
-- **Step 1.** Click
- Click where you want the words to go, the same as if you were about to type.
+## Right Alt, Right Shift or Right Ctrl as the talk key
 
-- **Step 2.** Hold and talk
- Hold Ctrl+Alt+D and speak normally. A red "Listening" label shows while it hears you.
+Right Alt is the standard talk key. To use another, press **Change** on the **Hold to talk** line of the General page and then press
+Right Shift, Right Ctrl or Right Alt on its own, or a combination such as Ctrl+Alt+D. With the default
+settings a key on its own starts recording after you have held it by itself for about a third of a second.
+If you press any other key while holding it (a capital letter, say), it does not record, so normal
+typing is not affected. The **Tap to talk** line sets a second key: tap it once to start and once to stop. A recording
+shorter than a third of a second is thrown away.
 
-- **Step 3.** Let go
- The label turns blue for a moment, then your words appear at the cursor.
+Some overseas keyboard layouts use Right Alt (AltGr) to type symbols. On those, choose another key.
+Dictate never takes Right Alt over on a layout that has AltGr, so AltGr characters keep working.
 
-### What you see
+What the app looks at to do this, with the takeover off: while nothing is happening, it reads only the key
+you chose. While that key is held, it asks one yes or no question each moment: "is any other key down?". It
+never learns which key, and nothing is kept or written down.
 
-| Tray icon | Label on screen | What it means |
+### Keeping the talk keys to Dictate
+
+Tapping Right Alt on its own makes Windows highlight the menu bar and show shortcut hints, and Right Ctrl+C
+copies. With **Keep the talk keys to Dictate** on, Dictate sits in front of those two keys while it runs: Windows and
+other programs never see Right Alt or Right Ctrl on their own. The hold key then starts recording the
+moment you press it (no third of a second wait), and the tap key starts or stops the moment you press it.
+Right Ctrl+C no longer copies while it runs, and Left Ctrl+C still does.
+
+It is **off to begin with**. In testing, while the speech engine was busy the key hook sometimes held a key
+up for up to 64 thousandths of a second, which is more than we wanted, so it is a choice you turn on, and
+you can turn it off again in the window or with `takeover = false`, with the old behaviour back within a few
+seconds.
+
+- **What it looks at:** each key's key code, and nothing else. It lets every key through at once except Right
+  Alt and Right Ctrl on their own. It keeps nothing about any other key: not which one, not when, not the
+  order. It never sees what you type as text, and nothing it sees is written down or sent anywhere.
+- Right Shift and combinations such as Ctrl+Alt+D are not taken over (Right Shift makes capital letters).
+- It does not reach a window that runs as administrator: that is a Windows rule. The key works there as it
+  always did.
+- While the settings window is in front it is paused, so the window can read a key when you set one.
+- If Windows removes the hook, or it cannot be started, Dictate goes back to the usual way by itself and
+  tries again once a minute. The talk key never stops working.
+
+## Every setting in the settings file
+
+Choose **Open settings file** from the icon. The file is `%APPDATA%\CQCS Dictate\config.toml`.
+Most of these are in the window too, so this table lists every setting.
+
+| Setting | What it does | Example |
 | --- | --- | --- |
-| Dark grey | None | Ready. Waiting for the hotkey. |
-| Red | "Listening" | The microphone is open and recording. |
-| Blue | "Transcribing" | Turning your speech into text. Usually about a second. |
+| `hotkey` | The hold-to-talk key. `"ralt"` (Right Alt) is the default. `"rshift"`, `"rctrl"` or a combination also work. `""` turns it off, if `tap_hotkey` is set. An older file with `mode = "toggle"` is read as a tap key (from 0.5) | `"ctrl+alt+d"` or `"f9"` |
+| `language` | The language you speak. 14 are supported, or `"auto"` | `"fr"` |
+| `transcript_style` | `"clean"` drops ums and repeats, `"verbatim"` keeps them | `"verbatim"` |
+| `model` | The speech model file. Leave it alone unless CQ Computing Solutions asks | `"cohere-transcribe-2.0-nano-Q4_K_M.gguf"` |
+| `device` | `"auto"`, `"cpu"` or `"gpu"` | `"cpu"` |
+| `threads` | How many CPU threads to use. 0 chooses for you | `0` |
+| `microphone` | Part of a microphone's name, if you do not want the Windows default | `"Jabra"` |
+| `auto_update` | Look for a new version every hour and install it in a quiet moment. `false` means only when you press Check for updates | `false` |
+| `paste_method` | `"clipboard"` or `"type"` | `"type"` |
+| `sounds` | A short sound when listening starts and stops | `true` |
+| `style` | `"off"`, `"tidy"`, `"professional"`, `"casual"`, `"concise"` or `"dotpoints"` | `"tidy"` |
+| `style_timeout` | Seconds to wait before the simple rules are used (1 to 60). Only matters if a Styles pack is installed | `8` |
+| `history_days` | Days to keep history. 0 switches history off and keeps nothing | `30` |
+| `repaste_hotkey` | The keys that type your last dictation again. `""` turns it off | `"ctrl+alt+shift+d"` |
+| `tap_hotkey` | A second talk key: tap it to start and tap again to stop. `""` turns it off (from 0.5) | `"rctrl"` |
+| `takeover` | `false` (the default) leaves the talk keys to the program in front. `true` means Right Alt and Right Ctrl on their own belong to Dictate alone while it runs, using a keyboard hook that looks at each key code and nothing else. It is off by default because, while the speech engine is working, it can hold a key up for a moment (from 0.5) | `true` |
+| `mic_ready` | How long the microphone stays open after a dictation: `"off"`, `"timed"` or `"always"` (from 0.5) | `"timed"` |
+| `mic_ready_minutes` | Minutes the microphone stays ready when `mic_ready` is `"timed"` (1 to 240) (from 0.5) | `30` |
+| `format` | `true` tidies what you say (no ums, paragraphs, lists) without going online (from 0.5) | `true` |
+| `smart_format` | `true` lets an online model do the formatting, when `format_server` and `format_key` are filled in. It sends the dictated text, the style name and your own words, never the sound (from 0.5) | `false` |
+| `format_server` | The address of the format server. It must start with `https://`. `""` means none (from 0.5) | `"https://dictate.example.com"` |
+| `format_key` | This PC's own key for the format server (from 0.5) | `"your-key-here"` |
+| `format_model` | Which model the server uses: `""` (the server's choice, Claude Haiku 5.5), `"claude"` or `"groq"`. When set, that one word is sent too. Settings file only (from 0.5) | `"claude"` |
+| `[words]` | A table of your own words: what you say on the left, what is typed on the right | `"sink row" = "Syncro"` |
 
-### Getting good results
+A mistake in the file never stops the app. That one line falls back to its default and the problem
+is written to the log.
 
-- **Speak normally.** There is no need to slow down or say "comma" and "full stop". Punctuation and capitals are added for you.
-- **A sentence or a paragraph at a time** works best. You can go for up to 5 minutes in one hold.
-- **Ums and repeats are removed.** To keep every word, set `transcript_style` to "verbatim".
-- **Keep going.** A space is added after each piece, so the next one follows on cleanly.
-- **Your clipboard is safe.** Whatever you had copied is put back after the paste: text, pictures or files.
-- **Rather press than hold?** Set `mode` to "toggle": press once to start, once more to stop.
-- **Check names and jargon.** Unusual words may need a quick fix by hand before you send.
-- **A headset helps** in a noisy room. Closer to the microphone beats louder.
+## If something is not right
 
-### The tray menu
-
-Click the microphone icon near the clock (left or right click) to open the menu.
-
-| Menu item | What it does |
+| What you see | What to do |
 | --- | --- |
-| **Settings** | Opens the settings file in Notepad. Change a value, save, and it takes effect within a few seconds. |
-| **Open log** | Opens the log file. It holds timings and error messages, never your words. |
-| **Start with Windows** | Ticked means the app starts when you sign in. Click to turn it on or off. |
-| **Quit** | Closes the app. Start it again from the Start menu: type "CQCS Dictate". |
-
-> **Where it will not work.** Windows does not let a normal app type into a program that was opened with "Run as administrator". Use it in ordinary windows. If one program ignores the paste, try the "type" method in "All the settings".
-
-## Changing the hotkey
-
-The hotkey is one line in a settings file. Change the line, save the file, and the new key works a few seconds later. There is nothing to restart.
-
-### How to change it
-
-1. **Open the settings.** Click the microphone icon near the clock, then click **Settings**. The file opens in Notepad.
-2. **Find the hotkey line.** It is near the top and looks like this: `hotkey = "ctrl+alt+d"`
-3. **Type the keys you want between the quote marks**, joined with plus signs. For example: `hotkey = "ctrl+shift+d"`
-4. **Save** (Ctrl+S). Within a few seconds the new hotkey is live. Hover over the tray icon to see the current one.
-
-### The rules
-
-- **One normal key**, plus any of the helper keys: `ctrl`, `alt`, `shift`, `win`.
-- **Join them with +** and keep the quote marks. Capitals do not matter.
-- **A letter or number needs a helper key.** "d" on its own is refused, because it would block normal typing.
-- **These can be used on their own:** F1 to F24, `pause`, `scrolllock`, `insert`, `capslock`.
-
-### Keys you can use
-
-|  |  |
-| --- | --- |
-| Letters and numbers | `a` to `z`, `0` to `9` |
-| Function keys | `f1` to `f24` |
-| Named keys | `space` `enter` `tab` `esc` `backspace` `insert` `delete` `home` `end` `pageup` `pagedown` `left` `right` `up` `down` `pause` `scrolllock` `capslock` |
-| Punctuation | ``` `-` `=` `[` `]` `;` `'` `,` `.` `/` |
-
-### Good choices
-
-| Setting | Why |
-| --- | --- |
-| `"ctrl+alt+d"` | The default. D for dictate |
-| `"ctrl+shift+d"` | Shift in place of Alt |
-| `"f9"` | One key, rarely used |
-| `"pause"` | A key nothing else wants |
-
-### Ones to avoid
-
-| Setting | Why |
-| --- | --- |
-| `"ctrl+alt+space"` | Claude Desktop uses it |
-| `"win+h"` | Windows voice typing |
-| `"ctrl+c"` | Copy stops working |
-| `"ctrl+alt+e"` | A symbol on some keyboards |
-
-> **If the hotkey is taken.** A message says "The hotkey ... is already used by another app". Another program got there first, so pick a different one. If you make a typo, the app goes back to Ctrl+Alt+D and a message beginning "hotkey:" tells you why.
-
-## All the settings
-
-Everything is in one small text file. Open it from the tray menu (Settings), or find it at `%APPDATA%\CQCS Dictate\config.toml`. Each setting has a short explanation written above it in the file.
-
-- **Save and it applies** within a few seconds. No restart.
-- **A mistake never stops the app.** That one setting goes back to its default and a message tells you.
-- **Delete a line** to put that setting back to its default.
-- **Delete the whole file** and a fresh one is written next time the app starts.
-
-| Setting | What it does | Choices | Default |
-| --- | --- | --- | --- |
-| `hotkey` | The keys that start dictation. See "Changing the hotkey". | Helper keys plus one key | `"ctrl+alt+d"` |
-| `mode` | Hold while you talk, or press once to start and again to stop. | `"hold"` `"toggle"` | `"hold"` |
-| `language` | The language you speak. "auto" works it out each time. | See the languages table | `"en"` |
-| `transcript_style` | "clean" drops ums, ahs and repeated words. "verbatim" keeps everything. | `"clean"` `"verbatim"` | `"clean"` |
-| `paste_method` | "clipboard" pastes with Ctrl+V and restores your clipboard (instant). "type" sends keystrokes and never touches the clipboard (about 3 seconds for a long paragraph). | `"clipboard"` `"type"` | `"clipboard"` |
-| `microphone` | Part of a microphone's name, such as "Jabra". Empty means the Windows default. | Any text | `""` |
-| `sounds` | A short sound when listening starts and stops. | `true` `false` | `false` |
-| `device` | "auto" uses a graphics card if a suitable one is found, otherwise the processor. | `"auto"` `"cpu"` `"gpu"` | `"auto"` |
-| `threads` | Processor threads used for transcription. 0 picks automatically. | 0 to 64 | `0` |
-| `model` | The speech model file. Leave it alone unless you add another model. | A file name or full path | The built-in model |
-
-> **Writing values.** Text needs quote marks: `mode = "toggle"`. The words `true` and `false` and numbers do not: `sounds = true`. Lines starting with # are notes and are ignored.
-
-## The settings file and languages
-
-This is the whole settings file as the app writes it the first time it runs. The grey lines are notes. The other ten lines are the settings.
-
-```text
-# CQCS Dictate settings.
-# Save this file and the app picks up the change within a few seconds.
-# Delete a line (or the whole file) to go back to the default.
-
-# The key combination that starts dictation. Examples: "ctrl+alt+d", "ctrl+shift+d", "f9".
-# Modifiers: ctrl, alt, shift, win. It needs one normal key as well.
-hotkey = "ctrl+alt+d"
-
-# "hold"   = hold the hotkey while you talk, let go to finish.
-# "toggle" = press once to start, press again to finish.
-mode = "hold"
-
-# Spoken language: en, fr, de, it, es, pt, el, nl, pl, zh, ja, ko, vi, ar, or "auto" to detect.
-language = "en"
-
-# "clean" leaves out ums, ahs and repeated words. "verbatim" keeps everything.
-transcript_style = "clean"
-
-# Model file in the models folder (or a full path). The larger Q8_0 file is slower and scored the same in our test.
-model = "cohere-transcribe-2.0-nano-Q4_K_M.gguf"
-
-# "auto" uses a graphics card if a suitable one is found, otherwise the CPU. Or force "cpu" / "gpu".
-device = "auto"
-
-# CPU threads for transcription. 0 picks automatically.
-threads = 0
-
-# Microphone. "" uses the Windows default. Otherwise part of the device name, e.g. "Jabra".
-microphone = ""
-
-# "clipboard" pastes with Ctrl+V and then puts your old clipboard back (fast, works almost everywhere).
-# "type" sends the text as keystrokes (slower, leaves the clipboard alone).
-paste_method = "clipboard"
-
-# Play a short sound when recording starts and stops.
-sounds = false
-```
-
-### Languages
-
-| Code | Language | Code | Language |
-| --- | --- | --- | --- |
-| `en` | English | `nl` | Dutch |
-| `fr` | French | `pl` | Polish |
-| `de` | German | `zh` | Chinese |
-| `it` | Italian | `ja` | Japanese |
-| `es` | Spanish | `ko` | Korean |
-| `pt` | Portuguese | `vi` | Vietnamese |
-| `el` | Greek | `ar` | Arabic |
-
-Only English has been tested by us.
-
-### Same settings on every PC
-
-Put a `config.toml` with just the lines you want to change in `%APPDATA%\CQCS Dictate` before the app first runs. Anything left out uses its default.
-
-### A larger model
-
-A bigger version of the model (Q8_0, 528 MB) exists. On our one test clip it was about 30% slower and scored the same, so it is not included. To use it, put the file in `%APPDATA%\CQCS Dictate\models` and set `model` to its file name.
-
-## Troubleshooting
-
-Most problems are a muted microphone, a clashing hotkey, or the app not running.
-
-| What you see | Likely cause | What to do |
-| --- | --- | --- |
-| Nothing happens when you hold the keys | The app is not running | No microphone icon near the clock (check under the ^ arrow)? Start CQCS Dictate from the Start menu. |
-| "The hotkey ... is already used by another app" | Another program owns that combination | Change the hotkey. |
-| A message starting "hotkey:", and Ctrl+Alt+D still works | A typo or an unknown key name in the hotkey line | The app has gone back to the default. Fix the line and save again. |
-| A setting does not change after saving | Missing quote marks, or the file was not saved | Check the line against the settings file section and save. Changes apply when the app is idle, not in the middle of a dictation. |
-| "No sound came from the microphone. Is it muted?" | The microphone is muted, or Windows is blocking it | Check the mute button on the headset or keyboard. In Windows: Settings, Privacy & security, Microphone, turn on "Let desktop apps access your microphone". |
-| "Microphone problem: ..." | Windows could not open a microphone | Plug the microphone in, or check one is set as the default input in Windows sound settings. |
-| The wrong microphone is used | Windows default is a different device | Set yours as the default in Windows, or put part of its name in `microphone`. |
-| The label shows but no text appears in one program | That program runs as administrator, or does not accept paste | Use an ordinary window. If it still fails in that program, set `paste_method` to "type". |
-| The first dictation after sign-in is slow | The speech model is still loading | Normal. Loading takes 10 to 15 seconds once, after the app starts. Later dictations are fast. |
-| Words are wrong or missing | Noise, distance from the microphone, or unusual names | Move closer, cut background noise, use a headset. Fix names by hand. |
-| Letters are missing with the "type" method | The program cannot keep up with fast keystrokes | Switch back to "clipboard". Tell CQ Computing Solutions which program it was. |
-| "Model file ... was not found" | The `model` setting names a file that is not there | Delete the `model` line from the settings file and save. |
-| "Dictation failed", "Could not load the speech model" or "could not start" | An unexpected error | Open the log from the tray menu and send it to CQ Computing Solutions. |
-
-> **Still stuck?** Contact CQ Computing Solutions on 0409 619 681 or admin@cqcomputing.com.au and attach the log file (tray menu, Open log). The log holds timings and errors, never what you said.
-
-## Updating, removing and checks for IT
-
-The app never updates itself and never contacts anyone. Updating and removing are both one step.
-
-### Updating
-
-There is no automatic updater, on purpose: the app does not go online. To update, run the newer installer over the top of the old one, by hand or with the silent command in "Installing on many PCs". It closes the running app, replaces the files and starts it again. **Your settings are kept.** New versions are published on the project's GitHub Releases page, and CQ Computing Solutions will push updates to managed PCs.
-
-### Removing
-
-Windows Settings, Apps, Installed apps, CQCS Dictate, Uninstall. Or silently, for scripts:
-
-```text
-"%LOCALAPPDATA%\Programs\CQCS Dictate\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
-```
-
-| Uninstalling removes | Detail |
-| --- | --- |
-| The program and the speech model | The whole `%LOCALAPPDATA%\Programs\CQCS Dictate` folder |
-| Your settings and the log | The `%APPDATA%\CQCS Dictate` folder. Copy `config.toml` first if you want to keep it |
-| The Start menu shortcut | And the "start with Windows" entry |
-
-### The log file
-
-Tray menu, **Open log**. Or open `%APPDATA%\CQCS Dictate\dictate.log`. It records when the app started, which settings were applied, how long each dictation took and any errors. It never contains what you said. A typical line:
-
-```text
-2026-12-13 22:04:31,695 INFO cqcs_dictate.app: 10.0s clip transcribed in 0.45s (239 characters)
-```
-
-### Checks for IT
-
-These run from a Command Prompt. They use the app's own copy of Python in the install folder.
-
-```text
-rem Go to the install folder
-cd /d "%LOCALAPPDATA%\Programs\CQCS Dictate\python"
-
-rem List the microphones the app can see
-python.exe -m cqcs_dictate --list-mics
-
-rem Test the speech engine on a 16-bit WAV file, with no microphone involved
-python.exe -m cqcs_dictate --transcribe C:\Temp\test.wav
-
-rem Show the version, or close the running app
-python.exe -m cqcs_dictate --version
-python.exe -m cqcs_dictate --quit
-
-rem Prove it cannot go online: this must fail with ModuleNotFoundError
-python.exe -c "import socket"
-```
-
-## Privacy, security and what is tested
-
-Short answers to the questions people ask before they let an app listen to them.
-
-| Question | Answer |
-| --- | --- |
-| **Does my voice leave the PC?** | No. The speech model runs on the PC. The app's runtime has its networking modules removed, so it has no way to open a connection. |
-| **Is anything recorded or saved?** | No. Audio is held in memory while it is transcribed, then discarded. There is no history of what you said. |
-| **When is the microphone on?** | Only while you hold the hotkey, or between the two presses in toggle mode. The red label shows whenever it is on. |
-| **Can it see what I type?** | No. It does not use a keyboard hook. Windows tells it about the one hotkey and nothing else. |
-| **What about my clipboard?** | The text passes through the clipboard for a moment and your previous contents are put back. The temporary text is marked so Windows clipboard history and cloud clipboard skip it. Use the "type" method to avoid the clipboard altogether. |
-| **What does it change on the PC?** | Two folders in your own profile, a Start menu shortcut and two entries in your own part of the registry. Nothing system-wide, no services, no drivers, no scheduled tasks. |
-| **Will security software object?** | It may ask about a program that registers a hotkey, uses the microphone and sends Ctrl+V. The running program is `pythonw.exe`, signed by the Python Software Foundation, in the install folder. |
-
-### Tested so far
-
-- Silent install, upgrade and uninstall on Windows 11
-- Hold and toggle hotkey, text arriving in Notepad
-- Clipboard put back after pasting
-- The "type" method and live settings changes
-- Accuracy on a 68 second English clip: about 2% of words differed from a second transcriber
-
-### Not tested yet
-
-- **A live microphone.** Tests fed a recorded clip in place of the microphone
-- Windows 10 and Snapdragon (ARM) PCs
-- A graphics card doing the work, and languages other than English
-- The click-through installer screens (the silent install is what was run)
-- Deployment through Syncro and Intune
-
-### What is inside
-
-The app itself is open source (MIT licence). So are the speech model, Cohere Transcribe 2 Nano (Apache 2.0), the engine that runs it, transcribe.cpp (MIT), and the trimmed Python 3.12 runtime (PSF licence). One part is not open source: three standard Microsoft Visual C++ support files, which Microsoft lets anyone redistribute for free. Full details are in `THIRD-PARTY-NOTICES.md` in the install folder.
-
-Speech recognition makes mistakes: always check the text before sending anything important.
-
-> **Questions or feedback.** CQ Computing Solutions · 0409 619 681 · admin@cqcomputing.com.au · cqcomputing.com.au
+| Nothing happens when you hold the keys | Look for the microphone icon near the clock. If it is not there, start CQCS Dictate from the Start menu. |
+| A message says the hotkey is used by another app | Another program has the same shortcut. Open Settings from the icon and change the talk key. |
+| A message says no sound came from the microphone | The microphone is muted or switched off. Check the mute button on your headset or keyboard. In Windows, check Settings > Privacy & security > Microphone > "Let desktop apps access your microphone" is on. |
+| The wrong microphone is used | Pick the right one on the Microphone page, or set it as the default in Windows sound settings. |
+| Text does not appear in one particular program | Programs opened with "Run as administrator" do not accept it. Use it in normal windows. |
+| The words are wrong | Move closer to the microphone and cut background noise. For a name that is always wrong, add it on the Words page. |
+| The first word is missing | Wait for the label to say "Listening" before you talk. It says "Getting ready" first while the microphone wakes up, which can take a second on some PCs. |
+| Right Alt or Right Shift does not record when used with another key | That is on purpose: hold it on its own for a moment. |
+| Right Alt shows a menu or shortcut hints in some programs | Turn on **Keep the talk keys to Dictate** on the General page. It does not work in a window that runs as administrator. |
+| "Smart formatting was not available" | The PC is offline, the server is slow, or its answer was refused. The simple rules were used and your words were typed. Press **Test** on the Formatting page. |
+| The text has no list or paragraphs | Count things off ("first, second, third") and pause between topics. Very short dictations are left as one paragraph. |
+
+Still stuck? Contact CQ Computing Solutions and mention the file
+`%APPDATA%\CQCS Dictate\dictate.log` (it holds timings and errors, never your words).

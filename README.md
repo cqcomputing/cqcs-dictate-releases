@@ -1,8 +1,11 @@
 # CQCS Dictate
 
-Talk instead of typing, on Windows. Hold **Ctrl+Alt+D**, speak, let go, and your words are
-typed wherever the cursor is. It runs fully on your own PC using the Cohere Transcribe 2 Nano
-speech model: no account, no cloud service and no internet connection once it is installed.
+Talk instead of typing, on Windows. Hold **Right Alt**, speak, let go, and your words are
+typed wherever the cursor is. Your speech is turned into text on your own PC by the Cohere
+Transcribe 2 Nano speech model: no account, and the sound never leaves the PC.
+
+It goes online for two things, and both can be switched off: to look for a newer version of
+itself, and smart formatting, which is off unless your IT provider gives you an address and a key.
 
 This repository holds the installer downloads. Made by
 [CQ Computing Solutions](https://cqcomputing.com.au), Emerald, Central Queensland.
@@ -15,10 +18,10 @@ Open PowerShell (a normal window, not "as administrator") and paste:
 irm https://raw.githubusercontent.com/cqcomputing/cqcs-dictate-releases/main/Install-CQCSDictate.ps1 | iex
 ```
 
-It downloads the installer (335 MB), checks it against the published checksum and installs it
+It downloads the installer (353 MB), checks it against the published checksum and installs it
 for the person signed in. No admin rights are needed.
 
-Or download `CQCS-Dictate-Setup-0.1.2.exe` from
+Or download `CQCS-Dictate-Setup-0.5.0.exe` from
 [Releases](https://github.com/cqcomputing/cqcs-dictate-releases/releases/latest) and run it. The
 installer is not code-signed yet, so Windows SmartScreen asks once ("More info", then
 "Run anyway").
@@ -26,26 +29,26 @@ installer is not code-signed yet, so Windows SmartScreen asks once ("More info",
 Silent install, for Intune, Syncro or a script, run as the signed-in user:
 
 ```bat
-CQCS-Dictate-Setup-0.1.2.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+CQCS-Dictate-Setup-0.5.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ```
 
 ## Using it
 
 There is no window to open. A small microphone icon sits near the clock. Click where you want
-the words to go, hold Ctrl+Alt+D, talk, and let go. To change the hotkey or any other
-setting, click the icon and choose Settings.
+the words to go, hold Right Alt on its own, wait for the label to say "Listening", talk, and
+let go. To change the talk key or any other setting, click the icon and choose Settings.
 
-The full guide is in [GUIDE.md](GUIDE.md): installing, how it works, changing the hotkey, every
-setting, troubleshooting, removing it, and what has and has not been tested.
+The guide is in [GUIDE.md](GUIDE.md): how to use it, the settings window, formatting, updates,
+every setting and what to do when something is not right.
 
 ## Needs
 
-Windows 11, 64-bit (tested; Windows 10 should work but has not been tested), about 410 MB of
+Windows 11, 64-bit (tested; Windows 10 should work but has not been tested), about 400 MB of
 disk space and any microphone Windows can see.
 
 ## Updates
 
-From 0.3.0 (now a test version) the app updates itself, and can be told not to: `update.json` here is the
+From 0.3.0 the app updates itself, and can be told not to: `update.json` here is the
 signed file it reads. 0.1.2 and 0.2 never go online. To update those, check
 [Releases](https://github.com/cqcomputing/cqcs-dictate-releases/releases) and run the newer
 installer over the top of the old one.
