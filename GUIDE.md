@@ -1,14 +1,12 @@
 # CQCS Dictate: user guide
 
-Version 0.5.0, Windows. Installing it is covered in [README.md](README.md). This guide is also inside the app's folder as `USER-GUIDE.md`.
-
 Talk instead of typing. Your words appear wherever the cursor is: an email, a Word document,
 a chat box, a web form.
 
-Your speech is turned into text on your own computer. The sound never leaves it. Two things can go
-online, and both can be switched off: the app looks for a newer version of itself (see Updates below), and
+Your speech is turned into text on your own computer. The sound never leaves it. Three things can go
+online, and each can be switched off or declined: the app looks for a newer version of itself (see Updates below), and
 **smart formatting**, which is off to begin with, sends the words you dictated (never the sound) to a server
-to be laid out better (see Smart formatting below). A copy of what you dictate is kept on your PC for
+to be laid out better (see Smart formatting below), and the one-time **Connect this PC** step (see below). A copy of what you dictate is kept on your PC for
 30 days so you can get it back (see History below), and you can clear it or switch it off.
 
 ## How to use it
@@ -113,6 +111,14 @@ The styles are basic tidy-ups done by simple rules. They never drop a sentence, 
 they are not a clever rewrite. **Try your own** shows a sentence of yours in the style you picked. An
 optional offline Styles pack was measured and is not in this release. Order: your own words first, then
 the clean-up, then the style, then the layout.
+
+### Connect this PC
+
+If your IT provider gave you access to the CQCS Dictate website, sign in there and press **Connect this PC**.
+Windows opens CQCS Dictate and asks whether to connect. Choose **Yes** and smart formatting is set up and
+switched on for you: no address or key to type. This is the only time the app goes online for it besides
+smart formatting itself and the update check. The app sends the short code from the link, once, and saves the
+key it gets back. Choose **No** and nothing changes. You can switch smart formatting off on the Formatting page.
 
 ### Smart formatting
 

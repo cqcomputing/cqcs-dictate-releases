@@ -2,9 +2,9 @@
 # Run in a normal PowerShell window (not "as administrator").
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'   # the progress bar makes the download many times slower
-$File   = 'CQCS-Dictate-Setup-0.5.0.exe'
-$Url    = "https://github.com/cqcomputing/cqcs-dictate-releases/releases/download/v0.5.0/$File"
-$Sha256 = '76bab758d82abdd14003041d9640ddd9502026de8a3405c00a4ac2df78a480fd'
+$File   = 'CQCS-Dictate-Setup-0.5.1.exe'
+$Url    = "https://github.com/cqcomputing/cqcs-dictate-releases/releases/download/v0.5.1/$File"
+$Sha256 = 'cec1e1dc370ea5abc8756558f9237a11147a77071f665dd4ece0fadb11061fe9'
 $Setup  = Join-Path $env:TEMP $File
 
 Write-Host "Downloading $File (353 MB)..."
