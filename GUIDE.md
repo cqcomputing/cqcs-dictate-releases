@@ -1,13 +1,53 @@
-# CQCS Dictate: user guide
+# CQCS Dictate for Windows | Full guide
 
-Talk instead of typing. Your words appear wherever the cursor is: an email, a Word document,
-a chat box, a web form.
+Version 0.7.0
 
-Your speech is turned into text on your own computer. The sound never leaves it. Three things can go
-online, and each can be switched off or declined: the app looks for a newer version of itself (see Updates below), and
-**smart formatting**, which is off to begin with, sends the words you dictated (never the sound) to a server
-to be laid out better, and from 0.6 your About me notes and up to five corrections you chose to make (see Smart formatting below), and the one-time **Connect this PC** step (see below). A copy of what you dictate is kept on your PC for
-30 days so you can get it back (see History below), and you can clear it or switch it off.
+Hold **Right Alt**, speak and let go. The speech model runs on your PC. Your audio stays there.
+History keeps your text for 30 days by default. You can change that or switch it off.
+
+The app goes online to check for updates, to connect your PC when you ask and for optional smart
+formatting. Smart formatting and sharing your writing profile are both off to begin with.
+
+If you change windows or Windows reports a different text box while Dictate is working, look for
+**Copy**. Click it and paste with **Ctrl+V** where you want the words. Some browsers and remote
+desktops show several fields to Windows as one. Keep the cursor in place until the words appear.
+
+## Installing on one PC
+
+One line in PowerShell downloads, checks and installs it for the person signed in. No administrator password, account or licence key is needed. Your IT provider may install it for you instead.
+
+### The quick way
+
+1. **Open PowerShell.** Press Start, type `powershell` and press Enter. Use a normal window, not "Run as administrator".
+2. **Paste this line once**, then press Enter. It downloads, checks and installs the current version:
+```text
+irm https://raw.githubusercontent.com/cqcomputing/cqcs-dictate-releases/main/Install-CQCSDictate.ps1 | iex
+```
+
+3. **Wait.** It’s about a 354 MB download with no progress bar. It has finished when it says "installed and running".
+4. **History opens** the first time. Choose Try a dictation to check your microphone and see the talk key at the bottom left. A dark microphone icon appears near the clock. You may need to click the small **^** arrow to see it.
+
+### Or run the installer by hand
+
+Download `CQCS-Dictate-Setup-<version>.exe` from `github.com/cqcomputing/cqcs-dictate-releases/releases` and double-click it. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**: the installer is not yet code-signed. Click Next, Install, then Finish. This way needs no internet once you have the file.
+
+Already have CQCS Dictate? You do not need to do anything. It updates itself, and your settings, words and history are kept. If you used "Press to start, press to stop" on an older version, that key is now your **Tap to talk** key and works as before.
+
+### Check it is working
+
+1. In the settings window, choose **Settings → Microphone** in the menu on the left. Talk and check that the orange bars move.
+2. Open Notepad and click in the empty page.
+3. Hold **Right Alt** on its own. When the label says "Listening", say a sentence, then let go. Your sentence appears in Notepad.
+> **If no sound comes through.** Check the mute button, then Windows Settings, Privacy & security, Microphone, and turn on "Let desktop apps access your microphone".
+
+### What it needs
+
+|  |  |
+| --- | --- |
+| Windows | Windows 11, 64-bit, Intel or AMD: **tested**. Windows 10 and Snapdragon (ARM) PCs should work but are not tested. |
+| Space and memory | About 400 MB of disk space and 330 MB of memory while it runs. No graphics card needed. |
+| Microphone | Any microphone Windows can see: built in, headset or USB. |
+| Internet | Not needed to install or to dictate. Needed for updates, Connect this PC and optional smart formatting. |
 
 ## How to use it
 
@@ -23,8 +63,7 @@ Updating from an older version? Your settings are kept. Your old talk key is kep
 To switch to Right Alt, open Settings, press **Change** on the **Hold to talk** line, press the right Alt key
 and let go.
 
-The first time the app runs, the settings window opens by itself so you can see your talk key and
-microphone. It never opens by itself again.
+The first time the app runs, the main window opens by itself on History. Your talk key is at the bottom left.
 
 ## Tips
 
@@ -36,9 +75,10 @@ microphone. It never opens by itself again.
   See Formatting below.
 - Short bursts work best: a sentence or a paragraph at a time. The limit is 5 minutes.
 - It puts a space after each piece, so you can keep going sentence after sentence.
-- Anything you had copied is still there afterwards. Dictating does not lose your clipboard.
-- **Changed your mind?** Press **Esc** while you are recording. The recording is thrown away and
-  nothing is typed.
+- Dictate restores supported clipboard formats after pasting. Copy and Undo replace the clipboard.
+- **Changed your mind?** Press **Esc** while recording. Nothing gets typed. You can start again straight away.
+- **Pressed Esc by mistake?** Click **Undo** within eight seconds. When you see **Copied**, put the cursor
+  where you want the words and press **Ctrl+V**. Missed it? Look for **Cancelled** in History.
 - **Need the last one again?** Press **Ctrl+Alt+Shift+D** and the last dictation is typed again.
   This works even if history is switched off.
 
@@ -63,12 +103,15 @@ Click it for a menu:
 
 ## The settings window
 
-Open it from the icon: **Settings**. Pages are in the menu on the left. Changes save as you make them, so
-there is no Save button. It is light or dark to match Windows.
+The main window opens on **History**. Choose **Your voice** for spellings and your writing profile,
+**Formatting** for how to lay out your text or **Settings** for General, Microphone and About.
+Choose **Try a dictation** to check the microphone. Settings save as you go. Use **Save** after editing
+a dictation or your About me notes. Under General you can choose Light, Dark or Follow Windows.
+Reopen the window to see a change of theme.
 
 ### General
 
-- **Hold to talk**: the key you hold while you talk, lit up on a piece of keyboard. Press **Change**, then
+- **Hold to talk**: the key you hold while you talk. Press **Change**, then
   press the new keys. If the keys are not allowed, or another program already owns them, it tells you why
   and keeps the old key. **Clear** turns it off.
 - **Tap to talk**: a second key. Tap it once to start and once to stop. It starts off empty. You can use
@@ -90,30 +133,14 @@ there is no Save button. It is light or dark to match Windows.
 
 ### Formatting
 
-- **Format my dictation** (on to begin with): tidies what you say, on your own PC, with simple rules and no
-  internet. The rules do four things. They leave out ums, ahs, "you know" and an opening "yeah", "so",
-  "okay so" or "right". They drop a last sentence you trailed off on ("...and let's"). They lay the words out:
-  a numbered list when you count things off, a new paragraph where you paused or moved to a new topic
-  ("Also", "Another thing"). And they take back a change of mind when you make it clear:
-  "scratch that" or "no wait" removes what you just said, and "Thursday, sorry, Friday" keeps Friday. They
-  never add a word (the list numbers apart) and never change a number, a name or one of your own words.
-  A short dictation of one or two sentences is never split into paragraphs. With `transcript_style =
-  "verbatim"` in the settings file, nothing is left out and only the layout is applied.
-- **Smart formatting**: see the next section.
+Pick one card. **Exact** keeps the words as heard and still applies your spellings. It skips smart
+formatting and the extra English rules. **Tidy** removes false starts and sets out paragraphs and lists.
+For a different writing style pick **Professional**, **Casual**, **Concise** or **Dot points**.
+Use **Preview** to see how the local rules and your spellings change a sentence. The preview stays on
+your PC. Online results and breaks based on pauses can differ.
 
-Then pick how your dictation is written. Each card shows the same sentence in that style.
-
-- **As spoken**: your words, exactly as heard. This is the starting choice.
-- **Tidy**: removes ums and repeats, fixes capitals and full stops.
-- **Professional**: Tidy, with contractions written out and a more formal tone.
-- **Casual**: Tidy, with a relaxed, friendly tone.
-- **Concise**: Tidy, with filler phrases cut so it is shorter.
-- **Dot points**: one dot point for each sentence.
-
-The styles are basic tidy-ups done by simple rules. They never drop a sentence, a name or a number, and
-they are not a clever rewrite. **Try your own** shows a sentence of yours in the style you picked. An
-optional offline Styles pack was measured and is not in this release. Order: your own words first, then
-the clean-up, then the style, then the layout.
+The basic formatting rules apply when you select English. With automatic language detection or another
+language selected, only spelling fixes run after transcription. A separate Styles pack is not in this release.
 
 ### Connect this PC
 
@@ -125,68 +152,68 @@ key it gets back. Choose **No** and nothing changes. You can switch smart format
 
 ### Smart formatting
 
-Smart formatting hands the words to an AI model online, which does the clean-up, the style and the layout
-in one go and usually lays long dictations out better than the rules. It is **off to begin with**, and it
-works only when your IT provider has given you an **Address** and a **Key** to type on this page.
+Smart formatting uses an online service to lay out your English dictation. Turn it on under **Formatting**.
+If your provider gave you an address and a key, enter those under **Advanced**. **Test** uses a made-up
+sentence. If the service is unavailable or leaves out a protected name or number, Dictate uses local rules.
 
-**What leaves your PC, when it is on:** the words you dictated (after your own word changes), the name of the
-style, your list of own words, and, if `format_model` is set, that one word. From 0.6 it also sends your
-About me notes (up to 500 characters) and up to five correction examples (a sentence as it was typed and as you
-corrected it), but only if you wrote notes or made corrections. All of it goes over https to the
-address you typed, and the server passes the words to its AI provider to be formatted. Never the sound.
-Never the history, apart from the correction examples you can see and delete on the Your voice tab. Nothing else. The server keeps none of it. With `transcript_style = "verbatim"` nothing is sent at all.
-
-- **Address** and **Key**: the key is shown as dots. **Test** sends one invented sentence (not yours) and
-  says how long the answer took.
-- If the PC is offline, the server is slow or the answer does not look right (too short, too long, a number
-  you did not say), the simple rules are used instead and the words are typed anyway. You are told once each
-  time the app starts, in a sentence that never holds your words. The label says "Formatting" while it waits.
-- To keep the notes and examples off the internet: leave smart formatting off (nothing at all is sent), or empty
-  About me and delete the examples on the Your voice tab. The chapter "Learning from your corrections" says more.
-- To keep it off: leave the switch off. With no address or no key it cannot send anything even when on.
-- The history shows both what was typed and the words as spoken.
+Each request includes your dictated text, style, personal words, matching company names and matching learned
+spellings. If set, the model choice goes too. **Your voice → Writing profile** has a separate sharing switch.
+Only turn it on if you want your About me notes and up to five examples included in online requests.
+Never the sound, never the history, apart from the correction examples you choose to share.
+Earlier versions of Dictate could send saved examples whenever smart formatting was on.
 
 ### Your voice
 
-New in 0.6. What Dictate has learned from your corrections: word fixes, up to five examples, and **About me**.
-It sits between Words and History. The whole story, in order, is in
-[guide-v06-learning.md](guide-v06-learning.md). In short:
+1. In History, choose **Correct**, edit the dictation and press **Save**. For a business name, keep the
+   full phrase. If the spelling changes and the next two words match, Dictate can use that spelling next time.
+   Ordinary substitutions start after two corrections in separate dictations, or choose **Use now**.
+2. In **My spellings**, check the different ways Dictate heard each name. **Try a phrase** tests your rules
+   locally. **Add spelling** lets you enter names and alternatives yourself. Personal spellings take priority.
+3. **Company words** lets you import or export a list of company spellings. It stays separate from personal
+   corrections. Use CSV for Excel or JSON for a list from another program.
+4. In **Writing profile**, type your own About me notes and examples or choose **Copy prompt**. Paste it into
+   your usual AI assistant. Save the file it gives you, choose **Import .md**, check the preview and select
+   **Import profile**. The prompt contains no personal data. Importing a profile leaves sharing as you set it.
+5. About me holds up to 500 characters. Use up to five examples with up to 300 characters on each side.
+   These help smart formatting match your writing. Local spelling fixes work independently.
 
-- Press **Correct** on a dictation in History, change the text and **Save**. Dictate learns "sink row" to
-  "Syncro". Once it has seen the same fix in two dictations (or you press **Use now**) it applies it
-  to your next dictation, offline.
-- **Learn from my corrections** (`learn`) turns the learning off. A correction is still saved in History.
-- A **Fix last** key (`fix_key`, off to begin with, on the General page) opens History with your latest
-  dictation ready to correct.
-- Notes and examples are used only with smart formatting, which then sends them (see Smart formatting).
-  Everything is stored in `%APPDATA%\CQCS Dictate\voice.json`, plain text, and **Clear all** deletes it.
+Switch off learning to stop adding corrections automatically. Existing spellings still work.
+The **Fix the last dictation** shortcut under General opens the most recent completed entry.
+Your profile lives in the plain text file `%APPDATA%\CQCS Dictate\voice.json`. Clear learned data in
+**Your voice → Details** separately from History.
 
-### Words
-
-Words you want spelled your way. Each row is "You say" and "It types", for example
-`sink row` becomes `Syncro`. Use **Add**, **Edit** and **Remove**. Case is ignored and only whole
-words and phrases are changed. Your words are applied before the style.
+See [Learning from corrections](guide-v06-learning.md) and [Writing profiles](guide-v07-voice.md).
 
 ### History
 
-Every dictation is kept for 30 days, newest first, by day. Pick one to read it in full, with what was heard
+Press **Ctrl+K** to search. Filter by **Corrected** or **Cancelled**. Click **On this PC** for retention and deletion options.
+
+By default, Dictate keeps finished dictations for 30 days, newest first. Pick one to read it in full, with what was heard
 under it.
 
 - **Copy** copies the text that was typed.
 - **Copy as spoken** copies the words as the app heard them, before any word changes or style.
 - **Correct** (new in 0.6) lets you change the typed text, with **Save** and **Cancel**. Copy then uses your
   corrected text, and "as spoken" stays as heard.
-- **Clear all** deletes the whole history (it asks once).
+- **Cancelled** means you pressed Esc. **Undo** restores the text and copies it for you to paste.
+  **Delete** removes just that draft. The Fix last key skips cancelled drafts.
+- **Keep cancelled text in History for a day** is on by default. Dictate works out the text on your PC
+  and saves it in History without sending it online. The sound stays in memory only. Dictate removes
+  expired drafts when it starts and during its regular checks. Once restored, they follow your normal
+  History setting.
+- Switch this off to keep future cancellations out of History. The eight-second Undo prompt still works
+  until you start another recording. This also applies when History is off.
+- **Clear all** deletes the whole history (it asks once). Learned spellings and examples stay in Your voice.
 
 The history is a plain text file on your PC, `%APPDATA%\CQCS Dictate\history.jsonl`. It is not
 encrypted and is never sent anywhere. (The Your voice page keeps its own copy of the few corrections it learns from, and
-those can go to the server with smart formatting on.) Your IT provider can switch it off (`history_days = 0`), and the
+those can go to the server when both smart formatting and profile sharing are on.) Your IT provider can switch it off (`history_days = 0`), and the
 page then says so.
 
 ### Microphone
 
 Pick a microphone ("Windows default" is first). The orange bars move as you talk. **Test (3 seconds)**
-records three seconds and shows what was heard, or "No sound came from the microphone".
+records three seconds and shows what was heard and the local preview, or "No sound came from the microphone".
 
 **Keep the microphone ready** lets the next dictation start at once instead of waiting for the microphone
 to wake up. Choose **Closed after each dictation**, **Ready for 30 minutes after use** (to begin with) or
@@ -198,18 +225,7 @@ the microphone open only while you dictate. The 30 can be changed with `mic_read
 ### About
 
 The version, a **Check for updates** button, where your settings, history and log live, and an
-**Open log** button.
-
-## Updates
-
-The app looks for a new version shortly after it starts and then every hour. A new version is downloaded
-quietly and installed once you have not dictated for 10 minutes and the settings window is closed. The
-app closes for a few seconds and comes back, and a message says "Updated to CQCS Dictate" and the version.
-Your settings, words and history are kept.
-
-To get a new version straight away, open Settings, About, and press **Check for updates**. To stop automatic
-updates, switch off **Install updates automatically** on the General page. The app then goes online only when you press
-that button. Nothing about you, your PC or your dictation is sent when it looks.
+**Open log** button. **Copy diagnostics** copies the version, device settings, last processing time, connection status and last problem. It leaves out your audio, text and key.
 
 ## Right Alt, Right Shift or Right Ctrl as the talk key
 
@@ -269,19 +285,24 @@ Most of these are in the window too, so this table lists every setting.
 | `sounds` | A short sound when listening starts and stops | `true` |
 | `style` | `"off"`, `"tidy"`, `"professional"`, `"casual"`, `"concise"` or `"dotpoints"` | `"tidy"` |
 | `style_timeout` | Seconds to wait before the simple rules are used (1 to 60). Only matters if a Styles pack is installed | `8` |
-| `history_days` | Days to keep history. 0 switches history off and keeps nothing | `30` |
+| `history_days` | Days to keep history. 0 stops saving new entries | `30` |
+| `keep_cancelled` | Save cancelled text in History for a day. Switch it off for the short Undo prompt only | `true` |
 | `repaste_hotkey` | The keys that type your last dictation again. `""` turns it off | `"ctrl+alt+shift+d"` |
 | `tap_hotkey` | A second talk key: tap it to start and tap again to stop. `""` turns it off (from 0.5) | `"rctrl"` |
 | `takeover` | `false` (the default) leaves the talk keys to the program in front. `true` means Right Alt and Right Ctrl on their own belong to Dictate alone while it runs, using a keyboard hook that looks at each key code and nothing else. It is off by default because, while the speech engine is working, it can hold a key up for a moment (from 0.5) | `true` |
 | `mic_ready` | How long the microphone stays open after a dictation: `"off"`, `"timed"` or `"always"` (from 0.5) | `"timed"` |
 | `mic_ready_minutes` | Minutes the microphone stays ready when `mic_ready` is `"timed"` (1 to 240) (from 0.5) | `30` |
 | `format` | `true` tidies what you say (no ums, paragraphs, lists) without going online (from 0.5) | `true` |
-| `smart_format` | `true` lets an online model do the formatting, when `format_server` and `format_key` are filled in. It sends the dictated text, the style name and your own words, never the sound (from 0.5), and from 0.6 your About me notes and up to five correction examples if you have any | `false` |
+| `smart_format` | `true` lets an online model do the formatting, when `format_server` and `format_key` are filled in. It sends the dictated text, the style name and your own words, never the sound (from 0.5), and includes notes and examples only if sharing is on | `false` |
 | `format_server` | The address of the format server. It must start with `https://`. `""` means none (from 0.5) | `"https://dictate.example.com"` |
 | `format_key` | This PC's own key for the format server (from 0.5) | `"your-key-here"` |
 | `format_model` | Which model the server uses: `""` (the server's choice, Claude Haiku 5.5), `"claude"` or `"groq"`. When set, that one word is sent too. Settings file only (from 0.5) | `"claude"` |
 | `learn` | Learn from the corrections you make in the History tab (new in 0.6). `false` learns nothing; the correction is still saved | `true` |
 | `fix_key` | The key that opens History with your latest dictation ready to correct (new in 0.6). `""` turns it off. It must differ from the talk keys and `repaste_hotkey` | `""` |
+| `theme` | Appearance of the window. Choose system, light or dark | `"system"` |
+| `company_words` | Company spellings in their own table | `{}` |
+| `paused_words` | Personal spellings that are turned off | `{}` |
+| `share_voice` | Include About me and examples in smart formatting | `false` |
 | `[words]` | A table of your own words: what you say on the left, what is typed on the right | `"sink row" = "Syncro"` |
 
 A mistake in the file never stops the app. That one line falls back to its default and the problem
@@ -296,7 +317,7 @@ is written to the log.
 | A message says no sound came from the microphone | The microphone is muted or switched off. Check the mute button on your headset or keyboard. In Windows, check Settings > Privacy & security > Microphone > "Let desktop apps access your microphone" is on. |
 | The wrong microphone is used | Pick the right one on the Microphone page, or set it as the default in Windows sound settings. |
 | Text does not appear in one particular program | Programs opened with "Run as administrator" do not accept it. Use it in normal windows. |
-| The words are wrong | Move closer to the microphone and cut background noise. For a name that is always wrong, add it on the Words page. |
+| The words are wrong | Move closer to the microphone and cut background noise. For a name that is always wrong, choose Your voice, then Add spelling. |
 | The first word is missing | Wait for the label to say "Listening" before you talk. It says "Getting ready" first while the microphone wakes up, which can take a second on some PCs. |
 | Right Alt or Right Shift does not record when used with another key | That is on purpose: hold it on its own for a moment. |
 | Right Alt shows a menu or shortcut hints in some programs | Turn on **Keep the talk keys to Dictate** on the General page. It does not work in a window that runs as administrator. |
@@ -305,3 +326,78 @@ is written to the log.
 
 Still stuck? Contact CQ Computing Solutions and mention the file
 `%APPDATA%\CQCS Dictate\dictate.log` (it holds timings and errors, never your words).
+
+
+## Installing on many PCs
+
+The same installer runs silently, with no screens and no prompts. It installs, sets the app to start with Windows and starts it. Always run it as the signed-in user, never as SYSTEM, or it lands in the wrong profile.
+
+### The silent command
+
+```text
+CQCS-Dictate-Setup-0.7.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
+
+| Add this switch | To do this |
+| --- | --- |
+| `/TASKS=""` | Do not start with Windows |
+| `/NOSTART=1` | Do not launch the app when the install finishes |
+
+### Syncro
+
+Deploy the same signed-in user script as the single PC install. Check the installer and the checksum
+against the same release. Make sure you run it in the signed-in user's session.
+
+### Intune
+
+1. Put the installer in an empty folder and wrap it with Microsoft's `IntuneWinAppUtil.exe`.
+2. Apps, Windows, Add, Windows app (Win32). Upload the `.intunewin` file.
+3. Install command: the silent command above. Uninstall command: the one under "Removing".
+4. Install behaviour: **User**. Requirements: 64-bit, Windows 10 1809 or later.
+5. Detection: registry key `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{B5E0C2B4-6C0F-4D7C-9D2B-0C1D7E5A9F31}_is1`, value `DisplayVersion`, 0.7.0 or later. Assign to a user group.
+**Before you roll out:** decide about history (on by default: 30 days, plain text) and write the settings file before the app first runs. See the table under Every setting in the settings file. Smart formatting and the keyboard takeover stay off unless you turn them on there. Test your settings and the installer on one PC before rolling out to a group. The Syncro and Intune steps have not yet been run through either tool.
+
+## Updating, removing and checks for IT
+
+### Updating
+
+The app looks for a new version shortly after it starts and then every hour. It downloads it quietly (the speech model is not downloaded again) and installs it once you have not dictated for 10 minutes and Settings is closed. The app closes for a few seconds, comes back and says it was updated. **Your settings, words, history and talk keys are kept.**
+
+- Click **Check for updates** under Settings, About. The installer waits for a quiet period.
+- **Switch it off:** switch off **Install updates automatically** on the General page, or send `auto_update = false`. The app then goes online for updates only when you press that button.
+- **Every installed PC is offered each new release** this way. There is nothing to run by hand.
+- **For IT:** it fetches a signed file from `raw.githubusercontent.com` and the installer from `github.com` with Windows' own `curl.exe`. Nothing is sent. An update with a wrong signature or checksum is never run.
+
+### Removing
+
+Windows Settings, Apps, Installed apps, CQCS Dictate, Uninstall. Or silently, for scripts:
+
+```text
+"%LOCALAPPDATA%\Programs\CQCS Dictate\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
+
+| Uninstalling removes | Detail |
+| --- | --- |
+| The program and the speech model | The whole `%LOCALAPPDATA%\Programs\CQCS Dictate` folder |
+| Your settings, words, voice, history and the log | The `%APPDATA%\CQCS Dictate` folder. Copy `config.toml` first if you want to keep it |
+| The Start menu shortcut | And the "start with Windows" entry |
+
+The log is **Open log** in the tray menu, or `%APPDATA%\CQCS Dictate\dictate.log`. It records starts, settings applied, how long each dictation took and any errors, never what you said, and only a status number for smart formatting, never the text or the key.
+
+### Checks for IT
+
+These run from a Command Prompt. They use the app's own copy of Python in the install folder.
+
+```text
+rem Go to the install folder
+cd /d "%LOCALAPPDATA%\Programs\CQCS Dictate\python"
+
+rem List the microphones the app can see
+python.exe -m cqcs_dictate --list-mics
+
+rem Test the speech engine on a 16-bit WAV file, with no microphone involved
+python.exe -m cqcs_dictate --transcribe C:\Temp\test.wav
+
+rem The app itself has no network code: this must fail with ModuleNotFoundError
+python.exe -c "import socket"
+```

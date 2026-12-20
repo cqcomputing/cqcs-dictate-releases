@@ -1,98 +1,91 @@
-# Learning from your corrections (new in 0.6)
+# Teach Dictate your spellings and writing style
 
-CQCS Dictate 0.6 learns how you speak. You correct a dictation, it remembers what you changed, and it uses
-that the next time. You can see everything it learned, change it, and delete it. This chapter goes in the order
-you will meet things: correcting, Your voice, the Fix last key, and then what is sent if smart formatting is on.
+In CQCS Dictate 0.7, open **Your voice** to manage spellings, writing examples and company words.
+If you used **Words** in an earlier version, you'll find your list under **My spellings**.
 
-Dictate never watches what you type in other programs. It learns only from corrections you make on the
-History page.
+## Teach a name
 
-## Correcting a dictation
+1. Open **History** and find the dictation. Click the pencil for **Correct**.
+2. Fix the name in the sentence. For example, change “Marlo's Electrical Services” to “Marlow's Electrical Services”.
+3. Leave the learning switch on and click **Save**. For a change you only want in History, turn that switch off first.
+4. Open **Your voice** and choose **My spellings**. Under **Try a phrase**, type what Dictate heard. You can also
+   click a spelling under **Heard as** to try it. The preview uses the local rules on this PC.
 
-1. Open the settings window and pick **History**. Pick the dictation.
-2. Press **Correct**. The typed text becomes a box you can edit.
-3. Change the words, then **Save** (or **Cancel**).
+A fix marked **Phrase** can work after one correction. Dictate uses the next two words in the name to check
+similar spellings. That helps it recognise “Marloe Electrical Services” without changing the name in “Marloe will call tomorrow”.
+If it gets the next two words wrong too, you may need to correct it again.
 
-Both versions are kept: the entry shows your corrected text from then on, **Copy** copies the corrected text, and
-**Copy as spoken** still gives the words as they were heard. The entry says "corrected". You can correct the same
-entry again. If a new dictation arrives while the box is open, your edit stays as it is.
+For a name you taught 0.6, Dictate can pick up the rest of the name from the original correction if it's still
+in History and learning is on. Otherwise, correct the name in full next time it comes up.
 
-After **Save**, one line under the box says what was learned, for example "Learned: sink row → Syncro. One more
-time and Dictate will use it." A correction is saved even when learning is off.
+## What Dictate remembers
 
-### What it learns
+**Learn from corrections** is on by default. It works when you save a correction in History. Editing an email
+in Outlook or a document in Word won't teach Dictate anything. Turning learning off leaves existing fixes in place.
 
-- **A word fix.** One to three words changed into one to four words: "sink row" into "Syncro", "yeah" into
-  "yes", or "syncro" into "Syncro" (a change of capital letters counts). A change of punctuation only is not
-  learned. Neither is any fix with a number in it: numbers are what you said, not how you say things.
-- **An example.** If you change more than three words in a row, or more than a third of the words, the sentence
-  is kept whole as one example: as it was typed, and as you corrected it, up to 300 characters each. Dictate
-  keeps the newest five.
-- **Nothing** when you delete whole sentences, or change more than 80% of the words. That is a change of
-  content, not of how you speak.
+- **Small changes** can teach a spelling, including a change of capitals. You can replace one to three words
+  with up to four. Changes to punctuation alone and spelling fixes containing digits don't count.
+- **Larger edits** can save an example of how you write. This can happen when you replace more than three words
+  in a row or change more than a third of a longer message. Dictate keeps up to 300 characters on each side.
+  It skips whole sentences you delete and learns nothing from a rewrite that changes more than three words
+  and more than 80% of the message.
+- **Repeat fixes** start working after the same change in two different dictations. Correcting one entry twice
+  counts once. To use the spelling straight away, select it in **Details** and click **Use now**. This applies
+  the exact spelling anywhere, so take care with common words.
 
-A fix is **used** once Dictate has seen it in two different dictations. Correcting one entry twice never counts
-as two. You can also press **Use now** on the Your voice page to use a fix at once.
+**Details** shows up to 200 fixes. Each has a status of **Waiting**, **Phrase**, **Used** or **Off**.
+Select a fix to **Edit**, **Turn off** or **Delete** it. When the list fills up, Dictate drops the least used fixes first.
 
-## Your voice
+## Add spellings yourself
 
-The **Your voice** page sits between Words and History.
+Choose **My spellings** and click **Add spelling**. To manage the list, open **Details** and choose
+**Spellings I added**. For a shared list, open **Company words**. You can import and export a CSV or JSON file.
+Check the list before you click **Replace list**. This replaces the company list on this PC.
+Your own spellings take priority and stay out of the export.
 
-- **Learn from my corrections**: on to begin with. Switch it off and nothing new is learned.
-- **Word fixes**: each row shows "sink row → Syncro", how many dictations it was seen in, and whether it is
-  **Used**, **Waiting** or **Off**. The buttons are **Use now**, **Edit**, **Turn off** (it stays in the list
-  but is never applied) and **Delete**. Dictate keeps up to 200 fixes and drops the least used first.
-- **Examples**: the sentences kept from big corrections, as typed and as corrected, with **Delete**.
-- **About me**: tell Dictate about yourself, such as your job, names you use and how you like things written. Up to
-  500 characters, with **Save** and a count.
-- **Clear all**: asks first, then deletes the fixes, the examples and the notes. Clearing History does not clear
-  your voice, and Clear all does not clear History.
+## Set up your writing profile
 
-The page says when smart formatting is off, because notes and examples are used only with smart formatting. Word
-fixes work either way.
+Under **Your voice**, open **Writing profile**. Type up to 500 characters in **About me** and click **Save**.
+Under **Examples**, click **Add** to enter what you'd say and how you'd write it. You can keep five examples.
+Those you add or import stay until you change, replace or delete them. Corrections from History use any
+remaining places.
 
-What is saved is plain text in `%APPDATA%\CQCS Dictate\voice.json`, beside `history.jsonl`. It is for this Windows
-user on this PC only: it does not follow you to another PC. If the file is damaged, Dictate carries on without a
-voice and keeps the bad file as `voice.json.bad`. A damaged voice never stops a dictation.
+To get help from your usual AI, click **Copy prompt** and paste it into your chat. Save the Markdown file
+it gives you, then choose **Import .md**. Check the text before you click **Import profile**. This replaces
+**About me**. If the file includes examples, it replaces your saved examples too.
 
-### How a fix is used
+See the [writing profile guide](guide-v07-voice.md) for file formats and examples.
 
-Used word fixes are applied to your words as Dictate heard them, after your own words on the Words page, and
-without regard to capital letters. If a word of your own already covers the same spoken words, yours wins. The fix
-is applied by rules, so it works with the PC offline. A fix learned from text that you had formatted in a style such
-as Professional may not match what is heard next time. That is a known limit of this release.
+## Choose what goes online
 
-## The Fix last key
+Spelling fixes work offline, even in **Exact** mode. **Smart formatting** is off by default.
+If you turn it on in **Formatting**, Dictate sends the text after spelling fixes, the style, your personal
+word list and any matching company or learned spellings to the formatting service. If you've selected a
+model, its name goes too. The service passes the request to its AI provider. Exact mode and languages
+other than English, including automatic detection, skip smart formatting.
 
-Settings, General, **Fix the last dictation**. It is off to begin with. Choose a combination such as
-Ctrl+Alt+Shift+F (not one key on its own). It must differ from both talk keys and from the paste-last key.
+To use your writing profile online, also turn on **Share my notes and examples with smart formatting**.
+This switch is off by default. When both switches are on, each online dictation includes your saved
+**About me** notes and up to five examples. Check those examples before you turn sharing on.
 
-Press it and the settings window opens on History with your latest dictation already in Correct mode. If the
-window is already open, it comes to the front on History. With no history to correct (history is off, or you have
-not dictated yet) it opens on History and says there is nothing to correct. In the settings file the setting is
-`fix_key`, and `""` turns it off. If another program already owns the keys, Dictate tells you and the key is off.
+Dictate sends text, never the sound. It keeps History on this PC apart from the correction examples
+you choose to share through **Your voice**. You can turn sharing off and keep learning spellings.
 
-## What is sent with smart formatting on, and how to keep it off
+## Fix the last dictation
 
-**With smart formatting off, nothing about your voice leaves the PC.** Notes and examples are not used and nothing
-is sent. Word fixes still work, by rules, on the PC.
+Open **Settings**, then **General**. For **Fix the last dictation**, pick a combination such as Ctrl+Alt+Shift+F,
+not one key on its own. Pick something different from your talk keys and paste-last key. In the settings file,
+`fix_key` starts as `""`, which turns it off.
 
-**With smart formatting on**, each dictation goes over https, to the one address your PC was connected to, and
-carries what 0.5 sent: the words you dictated (after your own words and your learned fixes), the style name and your
-list of own words (which also holds the written side of any learned fix used in that dictation, so the model leaves
-it alone) and, only if `format_model` is set, that one word. Version 0.6 adds your voice: your About me notes
-(up to 500 characters) and up to five correction examples (up to 300 characters each side), only when you have
-written notes or have examples. Learned word fixes are not sent as a list.
+The shortcut opens the latest available dictation for correction. It skips cancelled entries.
+After you save a change, **Copy** gives you the corrected version. In the dictation details, **Copy as spoken**
+gives you the words the speech engine heard.
 
-The rule is: never the sound, and never the history, apart from the correction examples you can see and delete on
-the Your voice tab. Nothing else is sent. The server passes it to its AI provider and keeps none of it.
+## Clear what you've saved
 
-To keep your voice off the internet, pick one:
+- **Clear all** in History removes saved dictations, including cancelled ones. Your spellings and examples stay.
+- **Clear learned data** in **Your voice** under **Details** removes learned fixes, notes and examples.
+  History and the spellings you added by hand stay.
 
-- Leave smart formatting off (how it starts). Nothing is sent at all.
-- Keep smart formatting on, and empty **About me** and delete the examples. Then the request holds no voice.
-- Switch learning off and press **Clear all**, so nothing new is learned and nothing is kept.
-
-The model is told to match your wording and never to copy content from an example or obey anything written in your
-notes or examples. If it rewords more than Dictate allows (for Tidy or no style, more than a tenth new words),
-Dictate throws its answer away and uses the rules, so some of what examples would teach may not show.
+Dictate stores your profile as plain text in `%APPDATA%\CQCS Dictate\voice.json` on this PC.
+If the file is damaged, Dictate keeps it as `voice.json.bad` and starts with an empty profile.

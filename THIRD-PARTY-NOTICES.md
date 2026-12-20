@@ -12,6 +12,8 @@ Paths are relative to the install folder, `%LOCALAPPDATA%\Programs\CQCS Dictate`
 | Silero VAD (inside transcribe.cpp, not used by this app) | bundled | MIT, Copyright (c) 2020-present Silero Team | https://github.com/snakers4/silero-vad | `lib\transcribe_cpp_native-0.6.0.dist-info\licenses\src\third_party\silero_vad\LICENSE` |
 | Python (embeddable distribution, trimmed) | 3.12.10 | Python Software Foundation License Version 2 | https://www.python.org/downloads/release/python-31210/ | `python\LICENSE.txt` |
 | libffi (inside Python's ctypes) | 3.4.x | MIT | https://github.com/libffi/libffi | `python\LICENSE.txt` |
+| Tcl/Tk 8.6 (settings window, from python.org's `tcltk.msi`, without Tcl's http package) | 8.6.15 | Tcl/Tk licence (BSD style) | https://www.tcl.tk/software/tcltk/license.html | `licenses\Tcl-Tk.txt` |
+| Outfit (app font, two weights cut from the variable font) | 2021 | SIL Open Font License 1.1, Copyright 2021 The Outfit Project Authors | https://github.com/Outfitio/Outfit-Fonts | `licenses\OFL-Outfit.txt` |
 | zlib (inside Python) | bundled | zlib licence | https://zlib.net | `python\LICENSE.txt` |
 | Microsoft Visual C++ runtime (`msvcp140.dll`, `vcruntime140.dll`, `vcruntime140_1.dll`) | 14.x | Microsoft Software License Terms. **Not open source.** Freely redistributable with applications | Visual Studio 2022 redistributable files | https://visualstudio.microsoft.com/license-terms/ |
 | Inno Setup (installer and `unins000.exe`) | 6.x | Inno Setup License (permissive) | https://jrsoftware.org/isinfo.php | https://jrsoftware.org/files/is/license.txt |
