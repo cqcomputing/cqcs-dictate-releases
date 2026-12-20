@@ -6,7 +6,7 @@ a chat box, a web form.
 Your speech is turned into text on your own computer. The sound never leaves it. Three things can go
 online, and each can be switched off or declined: the app looks for a newer version of itself (see Updates below), and
 **smart formatting**, which is off to begin with, sends the words you dictated (never the sound) to a server
-to be laid out better (see Smart formatting below), and the one-time **Connect this PC** step (see below). A copy of what you dictate is kept on your PC for
+to be laid out better, and from 0.6 your About me notes and up to five corrections you chose to make (see Smart formatting below), and the one-time **Connect this PC** step (see below). A copy of what you dictate is kept on your PC for
 30 days so you can get it back (see History below), and you can clear it or switch it off.
 
 ## How to use it
@@ -73,7 +73,7 @@ there is no Save button. It is light or dark to match Windows.
   and keeps the old key. **Clear** turns it off.
 - **Tap to talk**: a second key. Tap it once to start and once to stop. It starts off empty. You can use
   both keys, or only one: the window will not let you clear both. The two talk keys and the paste-last key
-  must all be different.
+  must all be different (so must the Fix the last dictation key).
 - **Keep the talk keys to Dictate**: when on, Right Alt and Right Ctrl on their own belong to Dictate while it
   runs, so Windows and other programs never see them (no menu bar flicker, no shortcut hints). It is off to
   begin with. See "Keeping the talk keys to Dictate" below.
@@ -82,6 +82,9 @@ there is no Save button. It is light or dark to match Windows.
 - **Insert text by**: pasting (fast, puts your clipboard back) or typing the keys (slower, leaves the
   clipboard alone).
 - **Paste the last dictation again**: the keys that type your last dictation again. **Off** turns it off.
+- **Fix the last dictation** (new in 0.6): the keys that open History with your latest dictation ready to
+  correct. **Off** turns it off, and it starts off. It must be a combination such as Ctrl+Alt+Shift+F (not one
+  key on its own), and different from the talk keys and the paste-last key.
 - **Start with Windows**.
 - **Install updates automatically** (on to begin with): see Updates below.
 
@@ -127,17 +130,36 @@ in one go and usually lays long dictations out better than the rules. It is **of
 works only when your IT provider has given you an **Address** and a **Key** to type on this page.
 
 **What leaves your PC, when it is on:** the words you dictated (after your own word changes), the name of the
-style, your list of own words, and, if `format_model` is set, that one word. All of it goes over https to the
+style, your list of own words, and, if `format_model` is set, that one word. From 0.6 it also sends your
+About me notes (up to 500 characters) and up to five correction examples (a sentence as it was typed and as you
+corrected it), but only if you wrote notes or made corrections. All of it goes over https to the
 address you typed, and the server passes the words to its AI provider to be formatted. Never the sound.
-Never your history. Nothing else. The server keeps none of it. With `transcript_style = "verbatim"` nothing is sent at all.
+Never the history, apart from the correction examples you can see and delete on the Your voice tab. Nothing else. The server keeps none of it. With `transcript_style = "verbatim"` nothing is sent at all.
 
 - **Address** and **Key**: the key is shown as dots. **Test** sends one invented sentence (not yours) and
   says how long the answer took.
 - If the PC is offline, the server is slow or the answer does not look right (too short, too long, a number
   you did not say), the simple rules are used instead and the words are typed anyway. You are told once each
   time the app starts, in a sentence that never holds your words. The label says "Formatting" while it waits.
+- To keep the notes and examples off the internet: leave smart formatting off (nothing at all is sent), or empty
+  About me and delete the examples on the Your voice tab. The chapter "Learning from your corrections" says more.
 - To keep it off: leave the switch off. With no address or no key it cannot send anything even when on.
 - The history shows both what was typed and the words as spoken.
+
+### Your voice
+
+New in 0.6. What Dictate has learned from your corrections: word fixes, up to five examples, and **About me**.
+It sits between Words and History. The whole story, in order, is in
+[guide-v06-learning.md](guide-v06-learning.md). In short:
+
+- Press **Correct** on a dictation in History, change the text and **Save**. Dictate learns "sink row" to
+  "Syncro". Once it has seen the same fix in two dictations (or you press **Use now**) it applies it
+  to your next dictation, offline.
+- **Learn from my corrections** (`learn`) turns the learning off. A correction is still saved in History.
+- A **Fix last** key (`fix_key`, off to begin with, on the General page) opens History with your latest
+  dictation ready to correct.
+- Notes and examples are used only with smart formatting, which then sends them (see Smart formatting).
+  Everything is stored in `%APPDATA%\CQCS Dictate\voice.json`, plain text, and **Clear all** deletes it.
 
 ### Words
 
@@ -152,10 +174,13 @@ under it.
 
 - **Copy** copies the text that was typed.
 - **Copy as spoken** copies the words as the app heard them, before any word changes or style.
+- **Correct** (new in 0.6) lets you change the typed text, with **Save** and **Cancel**. Copy then uses your
+  corrected text, and "as spoken" stays as heard.
 - **Clear all** deletes the whole history (it asks once).
 
 The history is a plain text file on your PC, `%APPDATA%\CQCS Dictate\history.jsonl`. It is not
-encrypted and is never sent anywhere. Your IT provider can switch it off (`history_days = 0`), and the
+encrypted and is never sent anywhere. (The Your voice page keeps its own copy of the few corrections it learns from, and
+those can go to the server with smart formatting on.) Your IT provider can switch it off (`history_days = 0`), and the
 page then says so.
 
 ### Microphone
@@ -251,10 +276,12 @@ Most of these are in the window too, so this table lists every setting.
 | `mic_ready` | How long the microphone stays open after a dictation: `"off"`, `"timed"` or `"always"` (from 0.5) | `"timed"` |
 | `mic_ready_minutes` | Minutes the microphone stays ready when `mic_ready` is `"timed"` (1 to 240) (from 0.5) | `30` |
 | `format` | `true` tidies what you say (no ums, paragraphs, lists) without going online (from 0.5) | `true` |
-| `smart_format` | `true` lets an online model do the formatting, when `format_server` and `format_key` are filled in. It sends the dictated text, the style name and your own words, never the sound (from 0.5) | `false` |
+| `smart_format` | `true` lets an online model do the formatting, when `format_server` and `format_key` are filled in. It sends the dictated text, the style name and your own words, never the sound (from 0.5), and from 0.6 your About me notes and up to five correction examples if you have any | `false` |
 | `format_server` | The address of the format server. It must start with `https://`. `""` means none (from 0.5) | `"https://dictate.example.com"` |
 | `format_key` | This PC's own key for the format server (from 0.5) | `"your-key-here"` |
 | `format_model` | Which model the server uses: `""` (the server's choice, Claude Haiku 5.5), `"claude"` or `"groq"`. When set, that one word is sent too. Settings file only (from 0.5) | `"claude"` |
+| `learn` | Learn from the corrections you make in the History tab (new in 0.6). `false` learns nothing; the correction is still saved | `true` |
+| `fix_key` | The key that opens History with your latest dictation ready to correct (new in 0.6). `""` turns it off. It must differ from the talk keys and `repaste_hotkey` | `""` |
 | `[words]` | A table of your own words: what you say on the left, what is typed on the right | `"sink row" = "Syncro"` |
 
 A mistake in the file never stops the app. That one line falls back to its default and the problem

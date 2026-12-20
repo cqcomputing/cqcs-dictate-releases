@@ -27,7 +27,7 @@ irm https://raw.githubusercontent.com/cqcomputing/cqcs-dictate-releases/main/Ins
 It downloads the installer (353 MB), checks it against the published checksum and installs it
 for the person signed in. No admin rights are needed.
 
-Or download `CQCS-Dictate-Setup-0.5.1.exe` from
+Or download `CQCS-Dictate-Setup-0.6.0.exe` from
 [Releases](https://github.com/cqcomputing/cqcs-dictate-releases/releases/latest) and run it. The
 installer is not code-signed yet, so Windows SmartScreen asks once ("More info", then
 "Run anyway").
@@ -35,7 +35,7 @@ installer is not code-signed yet, so Windows SmartScreen asks once ("More info",
 Silent install, for Intune, Syncro or a script, run as the signed-in user:
 
 ```bat
-CQCS-Dictate-Setup-0.5.1.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+CQCS-Dictate-Setup-0.6.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ```
 
 ## Using it
@@ -45,7 +45,8 @@ the words to go, hold Right Alt on its own, wait for the label to say "Listening
 let go. To change the talk key or any other setting, click the icon and choose Settings.
 
 The guide is in [GUIDE.md](GUIDE.md): how to use it, the settings window, formatting, updates,
-every setting and what to do when something is not right.
+every setting and what to do when something is not right. From 0.6 it also learns from the
+corrections you make: [guide-v06-learning.md](guide-v06-learning.md) covers that.
 
 ## Needs
 
